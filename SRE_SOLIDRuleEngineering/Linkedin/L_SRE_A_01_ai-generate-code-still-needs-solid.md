@@ -1,146 +1,145 @@
-# AI Generate Code 這麼容易，我們還需要 SOLID 嗎？
+# With AI code generation being so easy, do we still need SOLID?
 
-AI Coding Agent 已經能在幾分鐘內建立專案骨架、產生完整功能、補上 Test，甚至重寫一個設計不良的 Module。
+AI Coding Agents can already build project skeletons, generate complete features, add tests, and even rewrite poorly designed modules in just a few minutes.
 
-如果程式碼壞了，可以要求 AI 修正；如果架構不理想，也可以要求 AI Refactor；如果整個實作不滿意，甚至可以重新生成。
+If the code is broken, you can ask AI to fix it; if the architecture is not ideal, you can also ask AI to refactor it; if you are not satisfied with the entire implementation, you can even regenerate it.
 
-在這種情況下，我們還需要 SOLID 嗎？
+In this case, do we still need SOLID?
 
-這個問題看似合理，卻把「產生程式碼」與「維護軟體」當成同一件事。
+This question seems reasonable, but it treats "generating code" and "maintaining software" as the same thing.
 
-## Code 變便宜，不代表 Change Risk 變便宜
+## Code becoming cheaper doesn't mean Change Risk becomes cheaper
 
-AI 確實降低了 Code Production Cost。
+AI has indeed reduced the cost of code production.
 
-過去需要數天完成的功能，現在可能在數小時內產生；過去因實作成本過高而不敢進行的 Refactoring，現在也能快速得到候選方案。
+Features that used to take days to complete can now be generated in a matter of hours. Refactoring, which was previously avoided due to the high implementation costs, can now quickly yield candidate solutions.
 
-但軟體修改的成本不只有打字與產生 Code。
+However, the cost of software modification is not limited to typing and generating code.
 
-每次需求改變，團隊仍然要回答：
+Every time the requirements change, the team still has to answer:
 
-- 哪些既有行為不能改變？
-- 哪些資料必須保持一致？
-- 哪些外部契約不能破壞？
-- 哪些 Module 會受到影響？
-- 哪些 Test 代表真正需求？
-- 哪些風險可以接受？
-- 誰能確認修改後的結果仍符合業務目的？
+- Which existing behaviors cannot be changed?
+- Which data must remain consistent?
+- Which external contracts cannot be broken?
+- Which modules will be affected?
+- Which tests represent the real requirements?
+- What risks are acceptable?
+- Who can confirm that the modified results still align with the business objectives?
 
-AI 可以快速重寫程式，卻不能只靠重寫本身回答這些問題。
+AI can quickly rewrite code, but it cannot answer these questions solely through rewriting.
 
 ```text
-Code Generation Cost 下降
+Decrease in Code Generation Cost
 ≠
-Requirement Change 與 Verification Cost 消失
+Requirement Change and Verification Cost are eliminated
 ```
 
-## SOLID 原本處理的就不是打字成本
+## SOLID was not originally concerned with typing costs
 
-SOLID 經常被簡化成五條程式結構規則：
+SOLID is often simplified into five rules of program structure:
 
-- Class 不要太大；
-- Function 不要太長；
-- 多使用 Interface；
-- 避免 Concrete Dependency；
-- 使用 Design Pattern 隔離變動。
+- Classes should not be too large;
+- Functions should not be too long;
+- Use Interfaces more often;
+- Avoid Concrete Dependency;
+- Use Design Patterns to isolate changes.
 
-但 SOLID 真正關心的是：當需求改變時，修改影響是否會不必要地擴散。
+However, what SOLID is truly concerned with is whether the impact of modifications will spread unnecessarily when requirements change.
 
-例如：
+For example:
 
-- 新增一種付款方式，是否必須修改穩定的訂單流程？
-- Email 格式改變，是否會影響付款交易？
-- 更換資料庫，是否會迫使 Business Policy 跟著改寫？
-- 新的 Subtype 是否破壞原本 Caller 依賴的契約？
-- 不同 Client 的需求是否被綁在同一個大型 Interface？
+- If a new payment method is added, is it necessary to modify the stable order process?
+- Will a change in email format affect payment transactions?
+- Will changing the database force the Business Policy to be rewritten as well?
+- Does the new Subtype break the contract that the original Caller relied on?
+- Are the requirements of different Clients tied to the same large Interface?
 
-這些問題不會因為 AI 能快速產生 Code 而消失。
+These problems won't go away just because AI can generate code quickly.
 
-## AI 甚至可能放大修改問題
+## AI may even exacerbate modification issues
 
-AI 可以讓每次局部修改變得很便宜。
+AI can make each local modification very inexpensive.
 
-這也可能讓團隊更容易接受：
+This may also make it easier for the team to accept:
 
-- 再增加一個 Branch；
-- 再加入一個 Dependency；
-- 再補一個 Mode Flag；
-- 再建立一層抽象；
-- 再產生幾個 Adapter；
-- 再複製一組相似流程。
+- Adding another branch;
+- Adding another dependency;
+- Adding another Mode Flag;
+- Creating another layer of abstraction;
+- Creating a few more Adapters;
+- Duplicate another set of similar processes.
 
-每一次修改都可以通過 Test，也可能在當下看起來合理。
+Each modification can pass the Test and may seem reasonable at the time.
 
-但當修改數量增加，真正的問題會變成：這些修改是否仍然沿著正確的需求邊界發生？
+However, as the number of modifications increases, the real question becomes: Are these modifications still occurring within the correct boundaries of the requirements?
 
-如果答案不清楚，AI 只是在更快地累積設計債務。
+If the answer is unclear, AI is simply accumulating design debt at a faster rate.
 
-## 重新生成不等於重新理解
+## Regeneration does not equate to reinterpretation
 
-有人可能認為，既然 AI 能重新產生程式，Architecture 是否可維護已經不重要。
+Some might argue that since AI can regenerate code, the maintainability of the architecture no longer matters.
 
-但重新生成仍然需要輸入：
+However, the following inputs are still required for regeneration:
 
-- 完整 Requirement；
-- Business Rule；
-- Acceptance Criteria；
-- Data Constraint；
-- Integration Contract；
-- Security 與 Reliability Requirement；
-- 過去已接受的 Trade-off。
+- Complete Requirement;
+- Business Rule;
+- Acceptance Criteria;
+- Data Constraint;
+- Integration Contract;
+- Security and Reliability Requirements;
+- Trade-offs accepted in the past.
 
-如果這些內容不完整，重新生成只會得到另一個基於不完整 Context 的實作。
+If this content is incomplete, regenerating it will only result in another implementation based on incomplete Context.
 
-AI 能重新產生 Code，不能重新產生從未被保存的業務知識。
+AI can regenerate code, but it cannot regenerate business knowledge that has never been stored.
 
-## Test 通過也不代表容易維護
+## Passing the test doesn't necessarily mean it's easy to maintain.
 
-Test 可以證明某些輸入仍得到預期結果，卻不一定能回答：
+Tests can demonstrate that certain inputs still yield the expected results, but they may not necessarily answer the following questions:
 
-- 為什麼兩個 Function 應該分開？
-- 為什麼某些步驟必須位於同一個 Transaction？
-- 哪個 Stakeholder 擁有某項 Policy？
-- 為什麼當初刻意沒有建立共同 Abstraction？
-- 下一項需求改變時，哪些部分應該一起修改？
+- Why should the two Functions be separated?
+- Why do certain steps have to be in the same Transaction?
+- Which Stakeholder owns a particular Policy?
+- Why was a common Abstraction deliberately not created in the first place?
+- When the next requirement changes, which parts should be modified together?
 
-一個系統可以通過所有 Test，同時變得越來越難修改。
+A system can pass all Tests while becoming increasingly difficult to modify.
 
-SOLID 處理的正是這種不會立即表現成 Failure，卻會提高未來 Change Cost 的設計問題。
+SOLID addresses precisely this type of design issue that does not immediately manifest as a failure but will increase the cost of future changes.
 
-## AI 時代，SOLID 的理由正在改變
+## In the AI era, the rationale behind SOLID is changing
 
-過去，我們常說 SOLID 是為了讓下一位 Human Developer 更容易理解與修改程式。
+In the past, we often said that SOLID was intended to make it easier for the next human developer to understand and modify the program.
 
-這個理由仍然成立，但已經不完整。
+This reason still holds, but it is no longer complete.
 
-今天的下一位維護者可能是另一個 AI Agent。它需要知道：
+Today, the next maintainer could be another AI Agent. It needs to know:
 
-- 這個邊界為什麼存在？
-- 這個 Interface 隔離什麼變動？
-- 哪些相似 Code 其實代表不同 Policy？
-- 哪些操作必須共同維持一致性？
-- 哪些設計只是暫時折衷？
+- Why does this boundary exist?
+- What changes does this interface isolate?
+- Which similar codes actually represent different policies?
+- Which operations must maintain consistency together?
+- Which designs are merely temporary compromises?
 
-所以 SOLID 的價值不再只是讓 Code 看起來清楚，而是讓修改仍能沿著正確的需求與責任邊界發生。
+Therefore, the value of SOLID is no longer just about making the code look clear, but also about ensuring that modifications still occur along the correct boundaries of requirements and responsibilities.
 
-## 我們仍然需要 SOLID，但不能只看外觀
+## We still need SOLID, but we can't just look at the appearance.
 
-AI 時代最危險的做法，是要求模型「遵守 SOLID」，然後用 Class 數量、Function 長度與 Interface 數量判斷結果。
+The most dangerous practice in the AI era is to require models to "adhere to SOLID" and then judge the results based on the number of classes, the length of functions, and the number of interfaces.
 
-這可能得到形式上漂亮、實際上沒有需求根據的架構。
+This may result in an architecture that looks good but has no basis in actual requirements.
 
-真正需要保留的是 SOLID 背後的問題：
+What really needs to be retained is the problem behind SOLID:
 
-> 當需求改變時，如何讓修改維持在可理解、可驗證與可控制的範圍？
+> When requirements change, how can we keep modifications within a range that is understandable, verifiable, and controllable?
 
-AI 讓 Code Generation 變得容易，沒有讓 Requirement Change、Impact Analysis 與 Design Judgment 變得容易。
+AI makes Code Generation easier, but it doesn't make Requirement Change, Impact Analysis, and Design Judgment easier.
 
-所以答案不是放棄 SOLID，而是重新確認 SOLID 的位置：
+So, the answer is not to abandon SOLID, but to reconfirm SOLID's position:
 
 ```text
-不是限制 AI 產生多少 Code
-而是限制需求變動如何擴散到 Code
+It's not about limiting how much code AI generates.
+Instead, it limits how changes in requirements propagate to the code.
 ```
 
-下一個問題是：如果 AI 能產生程式，它是否也能自己維護？
-
+The next question is: If AI can generate programs, can it also maintain them on its own?

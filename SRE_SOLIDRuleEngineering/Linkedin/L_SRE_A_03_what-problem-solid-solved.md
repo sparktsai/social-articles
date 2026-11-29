@@ -1,152 +1,152 @@
-# SOLID 原本不是為了讓 Class 變小
+# SOLID Was Never About Making Classes Smaller
 
-提到 SOLID，我們通常先背五項原則，再檢查 Class、Interface、Inheritance 與 Dependency。
+When it comes to SOLID, we usually memorize the five principles first and then examine Class, Interface, Inheritance, and Dependency.
 
-這很容易讓 SOLID 看起來像一套程式結構規範：
+It's easy to make SOLID look like a set of programming structure guidelines:
 
-- Function 不要太長；
-- Class 不要太大；
-- 多使用 Interface；
-- 避免 Concrete Dependency；
-- 看到分支就使用 Strategy。
+- Functions shouldn't be too long;
+- Don't make the class too large;
+- Use Interfaces more often;
+- Avoid Concrete Dependency;
+- Use Strategy when you see branches.
 
-但在五個字母之前，SOLID 想解決的是另一個問題：
+But before the five letters, SOLID aims to solve another problem:
 
-> 為什麼一套原本容易修改的軟體，會在持續加入需求後變得僵硬、脆弱，而且難以維護？
+> Why does a piece of software that was originally easy to modify become rigid, fragile, and difficult to maintain after continuous additions of requirements?
 
-## 軟體的問題從變動開始
+## Software issues start with changes
 
-第一次完成一項功能，通常不是最困難的部分。
+Completing a feature for the first time is usually not the most difficult part.
 
-真正的困難發生在：
+The real difficulty arises when:
 
-- 新需求必須加入既有流程；
-- 原本規則需要修改；
-- 外部服務或資料格式改版；
-- 新客戶需要不同變體；
-- 法規、安全與可靠性要求更新；
-- 團隊需要理解數年前形成的設計。
+- New requirements must be incorporated into existing processes;
+- The original rules need to be modified;
+- External services or data formats are updated;
+- New customers require different variants;
+- Updates to regulatory, safety, and reliability requirements;
+- The team needs to understand a design that was developed several years ago.
 
-一套軟體是否容易維護，不只取決於它今天能否運作，而在於明天改變時會發生什麼。
+Whether a piece of software is easy to maintain depends not only on whether it works today, but also on what will happen when it changes tomorrow.
 
 ## Software Rot
 
-Robert C. Martin 在〈Design Principles and Design Patterns〉中，從 Software Rot 描述設計逐步惡化的現象。
+In "Design Principles and Design Patterns," Robert C. Martin describes the gradual deterioration of design from Software Rot.
 
-其中幾個典型症狀是：
+Some of the typical symptoms are:
 
 ### Rigidity
 
-修改一項需求，必須連帶修改大量其他部分。
+Changing one requirement necessitates changes to numerous other parts.
 
 ### Fragility
 
-修改一個位置，卻讓其他看似無關的功能損壞。
+Modifying one location but causing other seemingly unrelated features to malfunction.
 
 ### Immobility
 
-元件與大量其他內容糾纏，難以被分離或重用。
+Components are entangled with a lot of other content, making them difficult to separate or reuse.
 
 ### Viscosity
 
-快速但破壞設計的修改方式，比維持正確邊界的方式更容易。
+It's easier to make quick changes that compromise the design than to maintain the correct boundaries.
 
-這些都不是 Code Style 問題，而是 Change Cost 與 Change Risk 的問題。
+These are not issues of code style, but rather issues of change cost and change risk.
 
-參考：[Robert C. Martin, Design Principles and Design Patterns](https://objectmentor.com/resources/articles/Principles_and_Patterns.pdf)
+Reference: [Robert C. Martin, Design Principles and Design Patterns](https://objectmentor.com/resources/articles/Principles_and_Patterns.pdf)
 
-## OO 提供邊界，但不保證邊界正確
+## OO provides boundaries, but does not guarantee their accuracy.
 
-物件導向使用 Object、Responsibility、Encapsulation、Abstraction 與 Polymorphism 組織系統。
+Object-oriented programming organizes systems using Object, Responsibility, Encapsulation, Abstraction, and Polymorphism.
 
-Encapsulation 讓內部決策可以改變，而不必迫使所有 Client 一起修改；Polymorphism 讓不同實作可以在共同契約下替換；Responsibility 則決定哪個 Object 應該知道或執行什麼。
+Encapsulation allows internal decisions to be changed without forcing all clients to be modified together; Polymorphism allows different implementations to be substituted under a common contract; Responsibility determines which object should know or do what.
 
-但 OO 只是提供設計語言。
+But OO only provides a design language.
 
-它仍然可能形成：
+It can still form:
 
-- 混合多個 Policy 的 Class；
-- 破壞 Caller 預期的 Subtype；
-- 綁定不相關 Client 的 Interface；
-- 被 Framework 或 Database 控制的 Business Policy。
+- A class that mixes multiple policies;
+- Subtype that violates the Caller's expectations;
+- Binding the interface of an unrelated client;
+- Business Policy controlled by the Framework or Database.
 
-SOLID 的作用不是要求更多 Object，而是幫助我們判斷這些邊界是否能承受變動。
+The purpose of SOLID is not to require more Objects, but to help us determine whether these boundaries can withstand change.
 
-## RUP 提醒我們：需求、架構與迭代不能分離
+## RUP reminds us that requirements, architecture, and iterations cannot be separated.
 
-Rational Unified Process 與 SOLID 不是同一套方法，SOLID 也不是由 RUP 推導而來。
+The Rational Unified Process and SOLID are not the same methodology, nor is SOLID derived from RUP.
 
-但 RUP 的幾個特性提供了重要脈絡：
+However, several characteristics of RUP provide important context:
 
 - Use-case driven；
 - Architecture-centric；
 - Iterative and incremental；
 - Risk-driven。
 
-Use Case 連接 Actor Goal 與系統行為；Architecture 支撐重要需求與風險；Iteration 承認需求理解會持續調整。
+Use Cases connect Actor Goals with system behavior; Architecture supports critical requirements and risks; Iteration acknowledges that understanding of requirements will continue to evolve.
 
-它提醒我們，程式結構不能脫離需求來源單獨理解。
+It reminds us that the structure of a program cannot be understood in isolation from the source of its requirements.
 
-當我們判斷一個 Method 是否有多個責任時，不能只數它執行幾個操作。需要知道它支援哪個 Use Case、哪些操作共同維持同一項結果，以及哪些 Policy 由不同需求驅動。
+When determining whether a method has multiple responsibilities, we shouldn't just count the number of operations it performs. We need to know which Use Case it supports, which operations collectively maintain the same outcome, and which Policies are driven by different requirements.
 
-## 五項原則其實在回答同一個問題
+## The five principles are actually answering the same question.
 
-SOLID 可以被放回一個共同問題理解：
+SOLID can be put back into a common problem understanding:
 
-> 當需求改變時，如何避免修改影響不必要地擴散？
+> How can we prevent changes from spreading unnecessarily when requirements change?
 
-### SRP：哪些原因會讓這個單元改變？
+### SRP: What factors could lead to changes in this module?
 
-SRP 不是要求一個 Class 只能做一個技術動作，而是不要讓不同 Actor、Policy 或 Requirement 的變動被迫修改同一個單元。
+SRP does not require a class to perform only one technical action, but rather that changes in different Actors, Policies, or Requirements should not force modifications to the same module.
 
-### OCP：哪些已知變動不應持續破壞穩定核心？
+### OCP: Which known changes should not continue to disrupt the stable core?
 
-OCP 不是預測所有未來，而是為已被證實會反覆出現的變動軸建立合適邊界。
+Rather than predicting all futures, OCP establishes appropriate boundaries for axes of change that have been proven to recur.
 
-### LSP：替換是否維持原有契約？
+### LSP: Does the replacement maintain the original contract?
 
-如果 Subtype 改變前置條件、結果、副作用或錯誤行為，Caller 就必須知道具體實作，抽象也就失去意義。
+If the subtype changes the preconditions, results, side effects, or erroneous behavior, the caller must be aware of the specific implementation, and the abstraction loses its meaning.
 
-### ISP：哪些 Client 的需求不應被綁在一起？
+### ISP: Which clients' needs shouldn't be bundled together?
 
-Interface 應該由 Client 需要的能力形成，而不是把 Provider 能做的所有事集中在同一份契約。
+The interface should be shaped by the capabilities required by the client, rather than concentrating everything the provider can do into a single contract.
 
-### DIP：哪些穩定政策不應被易變細節控制？
+### DIP: Which stabilization policies should not be governed by volatile details?
 
-Database、Framework、Vendor API 或傳輸技術改變時，不應迫使核心 Business Policy 一起重寫。
+When the database, framework, vendor API, or transmission technology changes, the core Business Policy should not be forced to be rewritten along with it.
 
-## SOLID 的源頭是 Change Management
+## The origin of SOLID is Change Management
 
-從這個角度看，可維護性不只是 Code 容易閱讀。
+From this perspective, maintainability is not just about making the code easy to read.
 
-它還包括：
+It also includes:
 
-- 能找到應該修改的位置；
-- 能理解修改的業務理由；
-- 能限制影響範圍；
-- 能保留既有契約；
-- 能判斷哪些行為應該一起改變；
-- 能判斷哪些需求不應互相牽連。
+- Be able to identify where changes should be made;
+- Can understand the business rationale for the modification;
+- Can limit the scope of impact;
+- Can retain existing contracts;
+- Can determine which behaviors should be changed together;
+- Can determine which requirements should not be linked to each other.
 
-因此，Function 長度、Class 大小與 Dependency 數量都只能作為訊號。
+Therefore, function length, class size, and the number of dependencies can only serve as indicators.
 
-它們不能單獨決定一個設計是否符合 SOLID。
+They cannot determine on their own whether a design complies with SOLID.
 
-## Change Driver 才是責任的來源
+## The Change Driver is the source of responsibility
 
-如果不知道系統會因什麼原因改變，就無法可靠判斷什麼設計比較容易維護。
+If you don't know why the system will change, you can't reliably judge which design is easier to maintain.
 
-Change Driver 可能來自：
+The Change Driver may come from:
 
-- Actor 或 Stakeholder；
-- Business Policy；
-- Regulatory Constraint；
-- 外部系統；
-- Failure 與 Compensation Rule；
-- Performance、Security 或 Reliability Requirement；
-- Ownership 與 Release Cadence。
+- Actor or Stakeholder;
+- Business Policy;
+- Regulatory Constraint;
+- External Systems;
+- Failure and Compensation Rule;
+- Performance, Security, or Reliability Requirement;
+- Ownership and Release Cadence.
 
-合理的方向是：
+The reasonable direction is:
 
 ```text
 Requirement Source
@@ -155,25 +155,24 @@ Requirement Source
 → Code Structure
 ```
 
-而不是：
+Instead of:
 
 ```text
 Code Structure
-→ 猜測 Change Driver
-→ 使用猜測證明需要重構
+→ Guess the Change Driver
+→ Using conjectures to prove the need for refactoring
 ```
 
-## 回到 AI Generate Code
+## Back to AI-Generated Code
 
-AI 熟悉五項原則，也能快速產生 Interface、Strategy、Factory 與分層架構。
+AI is familiar with the five principles and can also quickly generate interfaces, strategies, factories, and layered architectures.
 
-但如果它不知道真正的 Change Driver，這些結構究竟是在控制需求變動，還是在模仿 SOLID 的外觀？
+But if it doesn't know the real Change Driver, are these structures controlling changes in requirements, or are they merely imitating the appearance of SOLID?
 
-所以，理解 SOLID 的源頭非常重要。
+Therefore, it is very important to understand the origins of SOLID.
 
-如果 SOLID 只是 Class 與 Interface 的規則，AI 很容易執行。
+If SOLID is just a set of rules for classes and interfaces, AI can easily implement it.
 
-如果 SOLID 的本質是控制 Requirement Change，AI 就必須先取得變動來源，才能作出合理設計。
+If the essence of SOLID is to control Requirement Change, AI must first obtain the source of the change before it can produce a reasonable design.
 
-這也帶出最後一個問題：如果要建立 SOLID for AI，究竟需要改變什麼？
-
+This also raises a final question: What exactly needs to change if we want to establish SOLID for AI?

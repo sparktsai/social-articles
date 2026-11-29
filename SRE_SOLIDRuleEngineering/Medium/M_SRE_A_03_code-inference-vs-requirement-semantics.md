@@ -1,6 +1,6 @@
-# AI 看見 Branch，卻不一定看見變動原因
+# AI Sees the Branch, but Not Necessarily the Reason for Change
 
-假設 AI 在一個 Method 中看見兩個 Branch：
+Suppose AI sees two branches in a method:
 
 ```text
 if customer is enterprise
@@ -9,156 +9,156 @@ else
     apply standard pricing
 ```
 
-它可能作出以下判斷：
+It may make the following judgments:
 
-1. 系統存在兩種定價策略。
-2. 未來可能增加更多客戶類型。
-3. 這個 Method 違反 OCP。
-4. 應該建立 `PricingStrategy` Interface。
+1. The system has two pricing strategies.
+2. More customer types may be added in the future.
+3. This method violates the OCP.
+4. A `PricingStrategy` interface should be created.
 
-這是一個合理的設計方向，但它不是從 Code 必然得到的結論。
+This is a reasonable design direction, but it is not a necessary conclusion from the Code.
 
-Branch 是事實；「存在會持續擴充的獨立變動軸」是推論。
+A branch is a fact; "an independent axis of change that will continue to expand" is an inference.
 
-這個差異，是 AI 使用 SOLID 時最容易被忽略的地方。
+This difference is the most easily overlooked aspect when AI uses SOLID.
 
-## 兩種不同的推論
+## Two different inferences
 
-AI 分析軟體時，至少存在兩種推論路徑：
+When AI analyzes software, there are at least two reasoning pathways:
 
-1. 程式推論；
-2. 需求語意推論。
+1. Program reasoning;
+2. Requirement semantic reasoning.
 
-兩者都可能使用 Code，但回答的問題不同。
+Both may use code, but they answer different questions.
 
-## 程式推論：系統現在如何實作？
+## Program Inference: How is the system currently implemented?
 
-程式推論主要觀察：
+Key observations from program inference:
 
-- Class、Method 與 Function；
-- Branch 與控制流程；
-- Dependency 與 Call Graph；
-- Parameter、Return Value 與 Exception；
-- Interface、Inheritance 與實作關係；
-- Duplicate Code；
-- Test 與 Caller。
+- Class, Method, and Function;
+- Branch and control flow;
+- Dependency and Call Graph;
+- Parameters, Return Values, and Exceptions;
+- Interface, Inheritance, and Implementation Relationships;
+- Duplicate Code;
+- Test and Caller.
 
-它適合回答可定位的結構問題：
+It is suitable for answering structured questions that can be localized:
 
-- 哪些 Caller 使用這個 Method？
-- 哪些 Class 實作這個 Interface？
-- 哪個 Branch 呼叫了外部服務？
-- 修改 Signature 會直接影響哪些位置？
-- 哪些程式片段在語法上相似？
-- 哪些 Test 覆蓋目前行為？
+- Which callers use this method?
+- Which classes implement this interface?
+- Which branch called the external service?
+- Which locations will be directly affected by modifying the signature?
+- Which code snippets are syntactically similar?
+- Which tests cover the current behavior?
 
-這些是重要的工程事實。
+These are important engineering facts.
 
-但它們仍無法單獨回答：
+However, they still cannot answer the following questions on their own:
 
-- 兩個 Branch 是否由不同 Business Policy 驅動？
-- 兩段相似程式是否會因相同需求改變？
-- 某個 Concrete Dependency 是否真的需要替換？
-- 某組操作是否必須位於同一個 Transaction？
-- 哪個 Actor 會要求這段行為改變？
-- 某個未來變體是否值得現在建立 Extension Point？
+- Are the two branches driven by different business policies?
+- Will two similar programs change due to the same requirement?
+- Does a particular Concrete Dependency really need to be replaced?
+- Must a set of operations be in the same transaction?
+- Which Actor would request this behavior change?
+- Is a future variant worth creating an Extension Point for now?
 
-Code 呈現的是設計結果，不一定保存形成設計的全部原因。
+Code represents the outcome of a design and doesn't necessarily preserve all the reasons that led to the design.
 
-## 需求語意推論：系統為什麼改變？
+## Requirement Semantic Inference: Why did the system change?
 
-需求語意推論從另一組證據開始：
+Requirement semantic inference starts from another set of evidence:
 
-- Actor 與 Stakeholder Goal；
-- Use Case；
-- Acceptance Criteria；
-- Business Rule 與 Policy；
-- Quality Attribute；
-- Regulatory Constraint；
-- Failure、Compensation 與 Consistency Requirement；
-- Ownership 與 Release Cadence；
-- Change Scenario 與 Requirement History。
+- Actor and Stakeholder Goal;
+- Use Case;
+- Acceptance Criteria;
+- Business Rule and Policy;
+- Quality Attribute;
+- Regulatory Constraint;
+- Failure, Compensation, and Consistency Requirements;
+- Ownership and Release Cadence;
+- Change Scenario and Requirement History.
 
-它要回答：
+It should answer:
 
-- 誰會要求改變？
-- 為什麼改變？
-- 哪一項 Policy 會改變？
-- 哪些行為必須一起改變？
-- 哪些行為應該彼此獨立？
-- 改變時哪些契約必須保持？
-- 哪些變動已有證據，哪些只是想像？
+- Who will request the change?
+- Why change?
+- Which policy will change?
+- Which behaviors must change together?
+- Which behaviors should be independent of each other?
+- Which contracts must be maintained when changes are made?
+- Which changes are supported by evidence, and which are merely speculative?
 
-回到定價案例，如果 Enterprise Pricing 由獨立合約、不同 Ownership 與不同發布節奏驅動，那麼建立獨立策略可能有充分理由。
+Returning to the pricing case, if Enterprise Pricing is driven by separate contracts, different ownership structures, and varying release cycles, there may be compelling reasons to establish independent strategies.
 
-但如果兩個 Branch 只是同一項法規公式中的兩段條件，而且必須共同變更，將它們拆成可獨立替換的 Strategy 可能反而隱藏真正的一致性。
+However, if two Branches are merely two conditional clauses within the same regulatory formula and must be changed together, splitting them into independently replaceable Strategies may actually obscure the true consistency.
 
-相同 Code Shape 可以對應不同需求語意。
+The same Code Shape can correspond to different semantic requirements.
 
-## AI 為什麼容易過度推論？
+## Why does AI tend to overgeneralize?
 
-LLM 的能力之一，是從可見 Pattern 推測缺少的內容。
+One of the capabilities of LLMs is to infer missing content from visible patterns.
 
-這對 Code Generation 很有用。需求沒有明確寫出資料結構、錯誤處理或測試案例時，模型仍能產生合理答案。
+This is very useful for code generation. The model can still generate reasonable answers even when the requirements do not explicitly specify the data structure, error handling, or test cases.
 
-但在設計判斷中，同一種能力也可能把結構訊號延伸得太遠：
+However, in design judgments, the same capability can also push structural signals too far:
 
 ```text
-存在 Branch
-→ 存在多個變體
-→ 未來還會新增變體
-→ 應建立 Strategy
+Branch exists
+→ Multiple variants exist
+→ More variants will be added in the future.
+→ A strategy should be established
 ```
 
 ```text
-存在多個 Dependency
-→ 存在多個責任
-→ 應拆成多個 Service
+Multiple Dependencies Exist
+→ There are multiple responsibilities
+→ Should be split into multiple services
 ```
 
 ```text
-存在相似程式碼
-→ 代表相同概念
-→ 應建立共同 Abstraction
+Similar code exists.
+→ Represents the same concept
+→ A common Abstraction should be established
 ```
 
-第一行可能是 Code Fact，後面幾行卻已變成 Semantic Inference。
+The first line might be a Code Fact, but the subsequent lines have become Semantic Inference.
 
-真正問題不是 AI 使用了推論，而是推論經常以確定結論呈現。
+The real problem is not that AI uses inference, but that inference is often presented as a definitive conclusion.
 
-## 語法相似不等於語意相同
+## Similar syntax does not equate to identical semantics.
 
-假設 `calculateCancellationFee` 與 `calculateReturnFee` 目前使用相同百分比公式。
+Suppose `calculateCancellationFee` and `calculateReturnFee` currently use the same percentage formula.
 
-從 Code 來看，它們是重複程式碼。
+From a code perspective, they are duplicate code.
 
-但取消費可能由訂房政策決定，退貨費則由商品類別、物流成本與消費法規決定。今天公式相同，不代表它們具有相同 Change Driver。
+However, cancellation fees may be determined by the booking policy, while return fees are determined by the product category, logistics costs, and consumer regulations. Just because the formulas are the same today doesn't mean they have the same Change Driver.
 
-如果抽取成共同的 `calculateFee`，未來其中一項政策改變時，共用抽象可能需要加入 Flag、Type Check 或例外參數。
+If it is abstracted into a common `calculateFee`, the shared abstraction may need to include a flag, a type check, or an exception parameter if one of the policies changes in the future.
 
-原本看似消除重複，最後卻把兩項獨立政策耦合在一起。
+What initially seemed like an effort to eliminate duplication ultimately resulted in the coupling of two separate policies.
 
-## 操作很多不等於責任很多
+## Having a lot of tasks doesn't necessarily mean having a lot of responsibilities.
 
-假設 `completePayment` 執行：
+Assuming `completePayment` is executed:
 
-1. 驗證付款狀態；
-2. 寫入付款紀錄；
-3. 更新訂單；
-4. 建立交易事件；
-5. 提交 Transaction。
+1. Verify payment status;
+2. Record the payment;
+3. Update the order;
+4. Create a transaction event;
+5. Submit the transaction.
 
-它具有多個操作與 Dependency，但所有步驟可能共同維持一項不可分割的支付結果。
+It has multiple operations and dependencies, but all steps may collectively maintain an indivisible payment outcome.
 
-只因操作數量多就拆分，可能破壞 Transaction 與 Invariant。
+Splitting simply because there are a large number of operations can potentially disrupt Transactions and Invariants.
 
-反過來，一個只有數行的 Method 也可能依據 Mode Flag 實作兩個由不同 Actor 擁有的 Policy。
+Conversely, a Method consisting of only a few lines may also implement two Policies owned by different Actors based on the Mode Flag.
 
-程式大小只能指出值得檢查的位置，不能決定責任數量。
+The size of the program can only indicate where it is worth checking, not determine the amount of liability.
 
-## 語意分解與程式分解不是一對一
+## Semantic decomposition and program decomposition are not one-to-one
 
-需求語意可以被分解成：
+The semantics of requirements can be broken down into:
 
 - Business Capability；
 - Use Case；
@@ -167,7 +167,7 @@ LLM 的能力之一，是從可見 Pattern 推測缺少的內容。
 - Invariant；
 - Change Driver。
 
-程式可以被分解成：
+Programs can be broken down into:
 
 - Package；
 - Module；
@@ -176,9 +176,9 @@ LLM 的能力之一，是從可見 Pattern 推測缺少的內容。
 - Method；
 - Function。
 
-一個 Use Case 可能需要多個 Object 協作，一個 Class 也可能參與數個 Use Case。
+A Use Case may require the collaboration of multiple Objects, and a Class may also be involved in several Use Cases.
 
-兩者不必一對一，但必須能說明彼此的對應：
+The two don't have to be one-to-one, but they must be able to explain how they correspond to each other:
 
 ```text
 Requirement Semantic Unit
@@ -186,39 +186,39 @@ Requirement Semantic Unit
 Implementation Unit
 ```
 
-如果只有語意分解，沒有程式位置，就無法實作與驗證。
+If there is only semantic parsing and no program location, implementation and verification cannot be carried out.
 
-如果只有程式分解，沒有需求來源，就無法證明某個邊界代表真正的責任或變動軸。
+If there is only program decomposition and no source of requirements, it cannot be proven that a boundary represents a real responsibility or axis of change.
 
-## 需要區分四種資訊
+## Four types of information need to be distinguished
 
-AI 進行設計分析時，至少應區分：
+When AI performs design analysis, it should at least distinguish between:
 
 ### Code Fact
 
-可以由 Repository 直接定位，例如某個 Method 呼叫三個 Dependency。
+It can be directly located by the Repository, for example, a Method calls three Dependencies.
 
 ### Requirement Fact
 
-由正式需求、Acceptance Criteria、Issue 或已確認決策支持，例如 Email 失敗不得 Rollback Payment。
+Supported by formal requirements, Acceptance Criteria, Issues, or confirmed decisions, e.g., no Rollback Payment for email failures.
 
 ### Semantic Inference
 
-根據 Code、Caller 與 Test 推測，例如某個 Branch 可能代表不同 Business Policy。
+Based on inferences from Code, Caller, and Test, for example, a certain Branch may represent different Business Policies.
 
 ### Missing Context
 
-缺少的資訊可能改變結論，例如外部 Caller 不可見，或無法確認兩個 Policy 是否由不同團隊擁有。
+Missing information could change the conclusion, such as an external caller not being visible, or not being able to confirm whether two policies are owned by different teams.
 
-這四者不能混在一起。
+These four cannot be mixed together.
 
-## 程式推論不是錯，而是不足以單獨決定設計
+## Programmatic reasoning is not wrong, but it is not sufficient to determine the design on its own.
 
-沒有程式推論，我們無法知道實際 Dependency、Caller 與修改範圍。
+Without program inference, we cannot know the actual dependencies, callers, and scope of modifications.
 
-沒有需求語意推論，我們則無法知道這些結構是否反映真正的變動來源。
+Without semantic inference of needs, we cannot know whether these structures reflect the true sources of change.
 
-合理方向不是用 Requirement 取代 Code，而是建立雙向關係：
+The logical approach is not to replace Code with Requirements, but to establish a two-way relationship:
 
 ```text
 Requirement / Policy / Change Driver
@@ -226,9 +226,8 @@ Requirement / Policy / Change Driver
 Package / Class / Interface / Method
 ```
 
-最重要的問題也因此改變：
+The most important question has therefore also changed:
 
-> 不是「這段 Code 看起來可能怎麼變」，而是「哪一項需求證明這種變動值得被設計？」
+> It's not "How might this code change?" but rather "Which requirement justifies designing this change?"
 
-下一篇將討論：當設計找不到這個需求來源時，如何形成無根的變動性，以及為什麼它能同時造成過度設計與功能過大。
-
+The next article will discuss how rootless variability arises when design cannot identify the source of this need, and why it can lead to both over-design and feature bloat.

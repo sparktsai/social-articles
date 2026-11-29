@@ -1,243 +1,243 @@
-# SOLID for Human 與 SOLID for AI，關鍵差異不是誰寫程式
+# The Key Difference Between SOLID for Humans and SOLID for AI Is Not Who Writes the Code
 
-傳統 SOLID 的五項原則不包含一套完整分析程序。
+The five principles of traditional SOLID do not include a complete set of analysis procedures.
 
-「一個 Class 應該只有一個變動原因」沒有指定到哪裡尋找這個原因；「依賴抽象」也沒有列出什麼證據足以建立抽象。
+"A class should have only one reason to change" does not specify where to look for that reason. "Depend on abstractions" does not list what evidence is sufficient to establish an abstraction.
 
-這不是原則的缺陷。
+This is not a flaw in the principle.
 
-因為 SOLID 原本預設使用者是掌握需求、參與討論並對設計負責的人類。
+This is because SOLID was originally designed with the assumption that users are humans who understand the requirements, participate in discussions, and are responsible for the design.
 
-當使用者變成 AI，真正改變的不是誰輸入程式碼，而是這個隱含前提不再可靠。
+When users become AI, what truly changes is not who writes the code, but that the underlying assumption is no longer reliable.
 
-## SOLID for Human 的隱含前提
+## Implicit Assumptions of SOLID for Humans
 
-傳統 SOLID 預設人類開發者可以：
+Traditional SOLID assumes that human developers can:
 
-- 與 Stakeholder 討論需求；
-- 理解業務背景；
-- 知道設計決策的歷史；
-- 辨識哪些政策可能改變；
-- 對模糊資訊提出問題；
-- 記得團隊接受的 Trade-off；
-- 在原則衝突時作出情境判斷；
-- 對錯誤設計承擔責任。
+- Discuss requirements with stakeholders;
+- Understand the business context;
+- Understand the history of design decisions;
+- Identify which policies may change;
+- Ask questions about unclear information;
+- Remember the trade-offs accepted by the team;
+- Make situational judgments when principles conflict;
+- Take responsibility for flawed designs.
 
-因此，一句高度濃縮的原則可能已經足夠：
+Therefore, a highly concise principle may suffice:
 
 > A class should have only one reason to change.
 
-「Reason」從哪裡來，預設由人類透過需求、經驗與組織參與理解。
+Where does "reason" come from? By default, it is understood by humans through needs, experiences, and organizational engagement.
 
-SOLID for Human 可以表示為：
+SOLID for Human can be represented as:
 
 ```text
 Design Principles
 + Human Semantic Judgment
 ```
 
-## AI 只能使用可取得的 Context
+## AI can only use available context
 
-AI 通常只能使用當次執行中可存取的：
+AI can usually only use what is accessible during the current execution:
 
-- Prompt；
-- Code；
-- Test；
-- Issue；
-- 文件；
-- Current Diff；
-- Repository 內可搜尋的資訊。
+- Prompt;
+- Code;
+- Test;
+- Issue;
+- File;
+- Current Diff;
+- Searchable information within the repository.
 
-如果設計理由存在於：
+If the design rationale exists in:
 
-- 人類記憶；
-- 過去會議；
-- Slack 或即時通訊；
-- 未記錄的架構決策；
-- 已離職開發者的經驗；
-- 沒有被載入 Context 的需求文件；
+- Human memory;
+- Past meetings;
+- Slack or instant messaging;
+- Unrecorded architectural decisions;
+- Experience of developers who have left the company;
+- Requirements documents that have not been loaded into Context;
 
-對當次 AI 而言，這些資訊實際上不存在。
+For the AI at that time, this information did not actually exist.
 
-模型看到「one reason to change」時，可能只能從 Class、Branch、Dependency、Caller 與 Test 猜測 Reason。
+When the model sees "one reason to change," it may only be able to infer the Reason from Class, Branch, Dependency, Caller, and Test.
 
-## SOLID for Human 與 SOLID for AI 的差異
+## Differences between SOLID for Humans and SOLID for AI
 
-| 面向 | SOLID for Human | SOLID for AI |
+| Audience | SOLID for Humans | SOLID for AI |
 |---|---|---|
-| 語意來源 | 人類理解需求與業務背景 | 受限於當次可取得的 Context |
-| Change Driver | 可由溝通、經驗與組織知識辨識 | 必須被提供，否則只能標示為推論 |
-| 原則用途 | 引導人類設計判斷 | 同時約束模型的推論與生成行為 |
-| 面對模糊 | 可以詢問、討論並承擔判斷 | 容易自行補全缺少的語意 |
-| 設計記憶 | 存在人員與團隊的長期記憶 | 不一定跨 Session 或 Agent 保留 |
-| 常見偏差 | 受經驗、時間與個人偏好影響 | 容易依常見 Pattern 過度一般化 |
-| 維護對象 | 主要服務下一位人類 | 同時服務 Human 與下一個 AI |
-| 核心產物 | 可維護的 Code Structure | Code Structure 加上可取得的 Semantic Context |
+| Source of Meaning | Human understanding of needs and business context | Limited by the context available at the time |
+| Change Driver | Can be identified through communication, experience, and organizational knowledge | Must be provided; otherwise, it can only be labeled as an inference |
+| Purpose of the Principles | To guide human design decisions | To simultaneously constrain the model's reasoning and generative behavior |
+| Dealing with ambiguity | Can ask, discuss, and take responsibility for judgments | Tends to fill in missing semantics on its own |
+| Design Memory | Long-term memory exists in individuals and teams | Not necessarily retained across sessions or agents |
+| Common Biases | Influenced by experience, time, and personal preferences | Prone to overgeneralization based on common patterns |
+| Maintenance Target | Primarily serves the next human | Simultaneously serves both the human and the next AI |
+| Core Deliverable | Maintainable Code Structure | Code Structure plus Accessible Semantic Context |
 
-這不是說 Human 一定理解需求，而 AI 一定無法理解需求。
+This is not to say that humans necessarily understand needs, while AI is definitely incapable of understanding them.
 
-人類同樣會忘記理由、誤用 Pattern、過度設計或只看 Code。AI 也能在取得充分 Context、Decision Record 與 Evidence 後作出很好的判斷。
+Humans also forget reasons, misuse patterns, over-design, or focus solely on code. AI can also make good judgments after obtaining sufficient Context, Decision Records, and Evidence.
 
-真正差異是：
+The real difference is:
 
-> 人類可以透過組織參與、經驗與持續溝通取得大量未文件化語意；AI 的判斷更直接受限於當次可存取的 Context。
+> Humans can acquire a vast amount of undocumented semantics through organizational engagement, experience, and continuous communication. In contrast, AI's judgment is more directly constrained by the context accessible at any given time.
 
-## Human 是理解後判斷，AI 容易看 Code 猜需求
+## Humans make judgments after understanding, while AI can easily infer requirements from code.
 
-理想的人類流程是：
+The ideal human process is:
 
 ```text
-理解需求
-→ 辨識變動原因
-→ 建立責任與依賴邊界
-→ 使用 SOLID 評估設計
-→ 產生程式結構
+Understanding Needs
+→ Identify the reasons for the change
+→ Establish boundaries of responsibility and dependency
+→ Evaluate designs using SOLID
+→ Generate program structure
 ```
 
-SOLID 位於需求理解之後。
+SOLID comes after understanding the requirements.
 
-AI 常見的實際流程則是：
+The typical real-world process for AI is:
 
 ```text
-讀取現有 Code
-→ 辨識結構 Pattern
-→ 推測責任與變動
-→ 套用 SOLID
-→ 拆分或建立抽象
+Read existing code
+→ Identify the structure Pattern
+→ Estimated liabilities and changes
+→ Apply SOLID
+→ Split or create an abstraction
 ```
 
-SOLID 被套用在需求語意確認之前。
+SOLID is applied before the requirements are semantically confirmed.
 
-這容易形成封閉循環：
+This easily creates a closed loop:
 
 ```text
-目前程式結構
-→ 推測變動性
-→ 使用推測出的變動性
-   證明目前結構需要改變
+Current program structure
+→ Implied volatility
+→ Use inferred volatility
+Demonstrate that the current structure needs to be changed
 ```
 
-## AI Maintain Code 會累積推論偏差
+## AI Maintain Code accumulates inference bias
 
-第一次生成程式碼時，需求 Prompt 可能仍在 Context 中。
+When the code is generated for the first time, the requirement prompt may still be in the Context.
 
-數個月後，另一個 Agent 接手維護時，通常只看得到目前 Code、局部 Test、新需求與部分文件。
+Several months later, when another agent takes over maintenance, they usually only have access to the current code, partial tests, new requirements, and some documentation.
 
-它會從設計結果反推設計原因：
+It works backward from the design outcome to infer the design rationale:
 
 ```text
-原始需求與設計理由
+Original Requirements and Design Rationale
     ↓
-目前程式結構
+Current program structure
     ↓
-AI 從程式反推語意
+AI infers semantics from code
     ↓
-AI 根據推測重新拆分、合併或抽象
+AI re-splits, merges, or abstracts based on inferences
 ```
 
-一次偏差可能成為下一次維護的依據：
+A single deviation may serve as the basis for the next maintenance:
 
 ```text
-缺少原始語意
-→ Agent A 依 Code 推測責任
-→ 產生不適當拆分或合併
-→ Agent B 將新結構視為既有設計意圖
-→ 建立更多 Dependency、Test 與 Abstraction
-→ 偏差逐步固化
+Lack of original meaning
+→ Agent A infers responsibility based on the Code
+→ Results in inappropriate splitting or merging
+→ Agent B considers the new structure to be the intended design.
+→ Create more Dependencies, Tests, and Abstractions
+→ Gradual solidification of bias
 ```
 
-每次局部修改都可能合理，整體設計卻逐步偏離原始需求。
+Each individual modification may be justified, but the overall design gradually diverges from the original requirements.
 
-## 測試通過不代表語意被保存
+## Passing the test does not mean that the semantics have been preserved.
 
-Test 可以證明選定輸入仍產生選定結果，卻不一定記錄：
+Test can demonstrate that the selected inputs still produce the selected results, but they are not necessarily recorded:
 
-- 為什麼兩個 Function 必須分離；
-- 為什麼某些步驟必須在同一個 Transaction；
-- 哪個 Stakeholder 擁有某項 Policy；
-- 為什麼當初刻意沒有建立共用抽象；
-- 哪些未來變動不應影響穩定核心。
+- Why the two functions must be separated;
+- Why certain steps must be in the same Transaction;
+- Which stakeholder owns a particular policy;
+- Why a shared abstraction was deliberately not created in the first place;
+- Which future changes should not affect the stable core.
 
-因此，AI 可以在所有 Test 通過時，破壞 Responsibility Boundary、Substitution Contract 或 Dependency Policy。
+Therefore, when all Tests pass, AI can violate the Responsibility Boundary, Substitution Contract, or Dependency Policy.
 
-功能沒有立即失效，下一次需求變動卻會更廣、更難與更危險。
+The function doesn't fail immediately, but the next time the requirements change, it will be more extensive, more difficult, and more dangerous.
 
-這就是可維護性的退化。
+This is the degradation of maintainability.
 
-## 語意侵蝕
+## Semantic drift
 
-當 Requirement 與 Design Rationale 沒有和 Code 一起保存，後續 AI 只能從最新結構重新解釋系統。
+When the Requirement and Design Rationale are not stored together with the Code, the subsequent AI can only re-interpret the system from the latest structure.
 
-每次重新解釋都可能：
+Each reinterpretation may:
 
-- 遺失一部分原始 Constraint；
-- 把 Inference 當成 Fact；
-- 把偶然結構當成設計理由；
-- 把局部整潔當成整體正確；
-- 把通過 Test 當成語意仍然一致。
+- A portion of the original Constraint is missing;
+- Treating Inference as Fact;
+- Treating accidental structures as design rationale;
+- Mistaking local tidiness for overall correctness;
+- Considering passing a test as evidence that the semantics remain consistent.
 
-程式持續運作，業務邊界卻逐步消失。這可以稱為「語意侵蝕」。
+The program continues to operate, but the boundaries of the business are gradually disappearing. This can be called "semantic erosion."
 
-AI Maintain Code 的風險不只是產生 Bug，也包括 Requirement 與 Code 的對應逐次漂移。
+The risks of AI Maintain Code are not limited to the generation of bugs but also include the gradual drift between requirements and code.
 
-## 可維護性的對象已經改變
+## The maintainability object has changed
 
 ### SOLID for Human
 
-主要問題是：
+The main issues are:
 
-> 下一位人類開發者是否能理解、修改與測試這套程式？
+> Will the next human developer be able to understand, modify, and test this program?
 
 ### SOLID for AI
 
-還需要增加：
+Additional items needed:
 
-> 下一個 AI Agent 是否能取得足夠語意，知道某個邊界為什麼存在？
+> Can the next AI Agent acquire sufficient semantics to understand why a certain boundary exists?
 
-因此，AI 時代的可維護性包含兩種 Legibility：
+Therefore, maintainability in the AI era encompasses two forms of legibility:
 
-1. **Human Legibility**：人類能理解 Code 與設計。
-2. **Agent Legibility**：AI 能取得 Requirement、Constraint 與 Boundary Rationale。
+1. **Human Legibility**: Humans can understand the code and design.
+2. **Agent Legibility**: AI can obtain Requirements, Constraints, and Boundary Rationales.
 
-只有 Code 可讀，並不足以讓 AI 正確維護。
+Code alone is readable but insufficient for AI to maintain correctly.
 
-## SOLID 在 AI 時代的新地位
+## SOLID's New Role in the AI Era
 
-SOLID 不會因 AI 能寫程式而過時。
+SOLID won't become obsolete just because AI can write code.
 
-但它的地位需要轉變。
+But its status needs to change.
 
-### 過去：Human Coding Guideline
+### Past: Human Coding Guideline
 
 ```text
-Human 理解需求
-→ Human 進行設計
-→ SOLID 協助組織 Code
+Human Understanding Needs
+→ Designed by Human
+→ SOLID helps organize code
 ```
 
-### 現在：AI Generation Constraint
+### Now: AI Generation Constraint
 
 ```text
-需求描述
-→ AI 推論設計
-→ SOLID 限制產生的程式結構
+Requirement Description
+→ AI Inference Design
+→ SOLID limits the resulting program structure
 ```
 
-### 未來：Requirement–Design Alignment Principle
+### The Future: Requirement–Design Alignment Principle
 
 ```text
-需求語意
+Requirement Semantics
 → Change Driver
 → Responsibility / Variation Boundary
-→ 程式結構
-→ 持續驗證兩者是否對應
+→ Program Structure
+→ Continuously verify whether the two correspond
 ```
 
-SOLID 不應只在 Code Review 最後檢查 Class 與 Interface，而應進入 Requirement、Design、Generation 與 Maintenance 之間。
+SOLID should not only check Classes and Interfaces at the end of the Code Review, but should also be applied between Requirements, Design, Generation, and Maintenance.
 
-## SOLID for AI 需要增加什麼？
+## What needs to be added to SOLID for AI?
 
-可以將兩者的差異表示為：
+The difference between the two can be expressed as:
 
 ```text
 SOLID for Human
@@ -256,27 +256,27 @@ SOLID for AI
 
 ### Accessible Requirement Context
 
-AI 必須能取得 Actor、Use Case、Policy、Constraint、Acceptance Criteria 與 Change Scenario。
+AI must be able to access Actors, Use Cases, Policies, Constraints, Acceptance Criteria, and Change Scenarios.
 
 ### Bounded Inference
 
-模型需要區分 Code Fact、Requirement Fact 與 Semantic Inference，不能把可能性直接當成事實。
+The model needs to distinguish between Code Facts, Requirement Facts, and Semantic Inference. Possibilities cannot be directly treated as facts.
 
 ### Traceable Evidence
 
-Responsibility、Variation Point 與 Abstraction 應能追溯到需求或已確認的變動來源。
+Responsibility, Variation Point, and Abstraction should be traceable to requirements or identified sources of change.
 
 ### Explicit Uncertainty
 
-缺少 Context 時，正確結果可能是「目前無法確認」，而不是強迫產生完整設計結論。
+When Context is lacking, the correct result may be "Unable to confirm at this time" rather than forcing a complete design conclusion.
 
-## 從寫出好 Code，轉向保存設計理由
+## From writing good code to preserving the rationale behind the design
 
-AI 可以重新產生大量 Code。
+AI can regenerate a large amount of code.
 
-但如果 Design Rationale 遺失，新產生的 Code 只能重新猜測需求。
+However, if the Design Rationale is missing, the newly generated code can only make educated guesses about the requirements.
 
-因此，未來更稀缺的資產可能不是程式碼，而是：
+Therefore, the scarcer asset in the future may not be code, but rather:
 
 - Requirement Context；
 - Architecture Decision；
@@ -284,22 +284,22 @@ AI 可以重新產生大量 Code。
 - Boundary Rationale；
 - Accepted Trade-off。
 
-## 最後的轉變
+## The Final Transformation
 
-SOLID for Human 假設人類先理解需求，再使用原則設計程式。
+SOLID for Human assumes that humans first understand the requirements and then use the principles to design the program.
 
-SOLID for AI 容易先讀取程式，再從結構推測需求與變動。
+SOLID for AI makes it easy to read the program first and then infer requirements and changes from the structure.
 
-因此，AI 時代的 SOLID 不能只問程式是否具有某種結構。它還必須持續確認：
+Therefore, in the AI era, SOLID cannot merely ask whether a program has a certain structure. It must also continuously verify:
 
-- Responsibility 是否有 Requirement Source；
-- Variation Point 是否有真實 Change Driver；
-- Abstraction 是否隔離已知變動；
-- 程式邊界是否仍與需求語意相符；
-- 缺少 Context 時是否保留不確定性。
+- Does the Responsibility have a Requirement Source?
+- Does the Variation Point have a real Change Driver?
+- Whether Abstraction isolates known variations;
+- Whether the program boundaries still align with the semantics of the requirements;
+- Whether uncertainty is retained in the absence of Context.
 
-SOLID 過去主要保護程式碼，避免需求變動造成失控。
+In the past, SOLID was mainly used to protect code and prevent it from getting out of control due to changing requirements.
 
-SOLID for AI 還必須保護需求語意，避免它在程式生成與反覆維護中被模型重新解釋。
+SOLID for AI must also protect the semantics of requirements to prevent them from being reinterpreted by the model during program generation and iterative maintenance.
 
-相關 Repository：[NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)
+Related Repository: [NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)

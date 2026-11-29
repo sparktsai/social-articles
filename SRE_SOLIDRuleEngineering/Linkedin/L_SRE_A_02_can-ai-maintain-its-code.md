@@ -1,169 +1,169 @@
-# AI 會產生程式，但它真的能自己維護嗎？
+# AI Can Generate Code, but Can It Really Maintain It on Its Own?
 
-AI Coding Agent 不只會產生新程式。
+An AI Coding Agent does more than generate new code.
 
-它也能讀取 Repository、尋找相關檔案、修改既有邏輯、執行 Test，並根據失敗結果繼續修正。
+It can also read the repository, find related files, modify existing logic, run tests, and continue making corrections based on failed results.
 
-從表面上看，AI 已經具備維護程式碼的能力。
+On the surface, AI already has the ability to maintain code.
 
-但「修改 Code」和「維護 Software」並不是同一件事。
+However, "modifying the Code" and "maintaining the Software" are not the same thing.
 
-## 修改 Code 的流程很清楚
+## The process for modifying the code is clear.
 
-一次典型的 AI 修改任務可能是：
+A typical AI editing task might be:
 
 ```text
-取得新要求
-→ 搜尋相關 Code
-→ 產生 Diff
-→ 執行 Test
-→ 修正 Failure
-→ 完成任務
+Get a new request
+→ Search for related code
+→ Generate Diff
+→ Run Test
+→ Correct Failure
+Complete task
 ```
 
-這個流程可以有效完成 Bug Fix、功能新增與局部 Refactoring。
+This process can effectively accomplish bug fixes, feature additions, and partial refactoring.
 
-但軟體維護還需要另一組能力：
+However, software maintenance requires another set of skills:
 
 ```text
-理解既有需求
-→ 理解設計理由
-→ 辨識新的 Change Driver
-→ 評估修改影響
-→ 保留既有契約
-→ 修改實作
-→ 驗證需求仍然成立
+Understanding existing needs
+→ Understand the rationale behind the design
+→ Identify new Change Drivers
+→ Assess the impact of the change
+→ Retain existing contracts
+→ Modify Implementation
+→ Verification requirements still apply
 ```
 
-兩個流程的差異，不在 AI 是否能寫出正確 Syntax，而在它是否知道什麼不能被修改，以及為什麼。
+The difference between the two processes lies not in whether AI can write correct syntax, but in whether it knows what cannot be modified and why.
 
-## AI 維護通常從結果反推原因
+## AI maintenance usually works backward from the outcome to the cause.
 
-第一次開發系統時，團隊可能同時掌握：
+When developing a system for the first time, the team may simultaneously have:
 
-- 原始 Requirement；
-- Use Case 與 Acceptance Criteria；
-- Architecture Decision；
-- 評估過但放棄的替代方案；
-- Transaction 與 Reliability Constraint；
-- 不同 Stakeholder 的 Change Driver。
+- Original Requirement;
+- Use Case and Acceptance Criteria;
+- Architecture Decision;
+- Alternative solutions that were evaluated but rejected;
+- Transaction and Reliability Constraint;
+- Change Drivers of different Stakeholders.
 
-幾個月後，負責維護的 AI Agent 通常只能看到：
+A few months later, the AI Agent responsible for maintenance can usually only see:
 
-- 現有 Code；
-- Current Diff；
-- 局部 Test；
-- 新的需求 Prompt；
-- 部分文件。
+- Existing Code;
+- Current Diff;
+- Partial Test;
+- New requirement prompt;
+- Partial files.
 
-這時 AI 不是從完整需求推導設計，而是從目前設計反推可能的需求語意。
+At this point, AI is not deriving the design from the complete requirements but rather inferring the possible semantic requirements from the current design.
 
 ```text
-原始需求與設計理由
+Original Requirements and Design Rationale
     ↓
-目前程式結構
+Current program structure
     ↓
-AI 從 Code 反推語意
+AI infers semantics from code
     ↓
-AI 依推測修改設計
+AI-driven design modifications based on predictions
 ```
 
-如果設計理由沒有被保存，AI 只能使用 Code Shape 作為替代證據。
+If the design rationale is not retained, AI can only use Code Shape as alternative evidence.
 
-## Code 能告訴 AI 什麼？
+## What can code tell AI?
 
-AI 可以從 Code 確認：
+AI can confirm from the code:
 
-- 哪些 Function 互相呼叫；
-- 哪些 Class 實作 Interface；
-- 哪些 Branch 執行不同操作；
-- 哪些 Test 覆蓋目前行為；
-- 修改 Signature 會影響哪些 Caller；
-- 哪些程式片段看起來相似。
+- Which functions call each other;
+- Which classes implement the interface;
+- Which branches perform different operations;
+- Which tests cover the current behavior;
+- Which Callers will be affected by modifying the Signature;
+- Which code snippets look similar.
 
-但 Code 不一定能告訴 AI：
+However, code doesn't necessarily tell AI:
 
-- 為什麼兩個相似 Function 必須分開；
-- 為什麼某個操作必須位於 Transaction 外；
-- 哪個 Actor 擁有某項 Policy；
-- 為什麼沒有建立共同 Interface；
-- 哪個錯誤可以被忽略，哪個錯誤必須 Rollback；
-- 哪些未來需求不應影響目前核心。
+- Why two similar functions must be separated;
+- Why a certain operation must be outside the Transaction;
+- Which Actor has a certain Policy;
+- Why a common interface was not created;
+- Which errors can be ignored and which errors must be rolled back;
+- Which future requirements should not affect the current core.
 
-程式保存實作結果，不一定保存完整設計原因。
+The program preserves the implementation results but does not necessarily preserve the complete design rationale.
 
-## 前一個 Agent 的推論，會成為下一個 Agent 的事實
+## The inference of the previous agent becomes a fact for the next agent.
 
-AI 自我維護最大的風險，不一定是某一次修改立即產生 Bug。
+The biggest risk of AI self-maintenance isn't necessarily that a single modification will immediately introduce a bug.
 
-更長期的問題是：一次錯誤推論會改變 Repository，而新的結構會成為下一次推論的基礎。
+The longer-term problem is that one incorrect inference will change the Repository, and the new structure will become the basis for the next inference.
 
 ```text
-缺少原始語意
-→ Agent A 從 Code 推測責任
-→ 進行一次不當拆分或合併
-→ 新 Test 與 Dependency 建立在新結構上
-→ Agent B 將它視為既有設計意圖
-→ 偏差逐步固化
+Lack of original meaning
+→ Agent A infers responsibility from the code
+→ Perform an improper split or merge
+→ New tests and dependencies are built on the new structure
+→ Agent B considers it an existing design intent
+→ Gradual solidification of bias
 ```
 
-例如，Agent A 發現兩個 Function 使用相似公式，因此抽取共同實作。
+For example, Agent A discovered that two functions use similar formulas, so they extracted the common implementation.
 
-但兩個 Function 其實分別代表取消政策與退貨政策，未來由不同法規和團隊維護。
+However, the two Functions actually represent the cancellation policy and the return policy, respectively, and will be maintained by different regulations and teams in the future.
 
-Agent B 看到兩者使用同一個 Helper，便更有理由相信它們屬於相同概念。當其中一項政策改變時，它在共同 Function 中加入 Flag。
+When Agent B sees that both use the same Helper, it has even more reason to believe that they belong to the same concept. When one of the policies changes, it adds a flag to the common function.
 
-下一次修改又加入另一個例外。
+The next amendment added another exception.
 
-最後形成一個表面上高度共用、實際上混合不同 Change Driver 的大型單元。
+Ultimately, this results in a large unit that appears to be highly shared on the surface but actually combines different Change Drivers.
 
-## 相反方向也會發生
+## The opposite can also happen.
 
-AI 也可能將一個需要共同完成的 Transaction 拆成多個 Service。
+AI may also split a transaction that needs to be completed jointly into multiple services.
 
-下一個 Agent 看到數個 Service 後，為它們建立 Interface 與 Factory；再下一個 Agent 為跨 Service 的一致性建立 Coordinator、Event 與補償流程。
+After the next Agent sees several Services, it creates Interfaces and Factories for them. The Agent after that creates a Coordinator, Events, and compensation processes for cross-Service consistency.
 
-原本簡單而凝聚的行為，逐步變成難以理解的過度設計。
+What was originally a simple and cohesive action gradually turned into an incomprehensibly over-engineered process.
 
-每一次修改在局部看起來都合理，整體設計卻持續偏離原始需求。
+Each modification seems reasonable in isolation, but the overall design continues to deviate from the original requirements.
 
-## Test 通過為什麼還不夠？
+## Why isn't passing the test enough?
 
-Test 可以驗證選定輸入與輸出，也可以保護重要行為。
+Tests can verify selected inputs and outputs, and they can also protect critical behaviors.
 
-但 Test 不一定記錄：
+However, Test does not necessarily record:
 
-- Responsibility 為何分離；
-- Boundary 為何存在；
-- Policy 的 Ownership；
-- 哪些設計是刻意避免的；
-- 哪些修改方向會提高未來 Change Cost。
+- Why is Responsibility separated?
+- Why boundaries exist;
+- Ownership of the Policy;
+- Which designs are deliberately avoided;
+- Which modification directions will increase future Change Costs.
 
-所以 AI 可以在所有 Test 通過時，破壞 Responsibility Boundary、Substitution Contract 或 Dependency Policy。
+Therefore, AI can violate the Responsibility Boundary, Substitution Contract, or Dependency Policy while passing all tests.
 
-系統仍然運作，但下一次需求修改會變得更廣、更難、更危險。
+The system is still functioning, but the next time a requirement change occurs, it will be more extensive, more difficult, and more risky.
 
-## 語意侵蝕
+## Semantic drift
 
-當 Requirement 與 Design Rationale 沒有被保留，後續 AI 只能不斷從最新 Code 重新解釋設計。
+When the Requirement and Design Rationale are not retained, subsequent AI can only continuously re-interpret the design from the latest Code.
 
-每次重新解釋都可能：
+Each reinterpretation may:
 
-- 遺失一部分原始 Constraint；
-- 把 Inference 當成 Fact；
-- 把偶然結構當成設計理由；
-- 把局部整潔當成整體正確；
-- 把 Test 通過當成語意仍然一致。
+- Losing part of the original Constraint;
+- Treating Inference as Fact;
+- Treating accidental structures as design rationale;
+- Treating local tidiness as overall correctness;
+- Treating a passed test as an indication that the semantics remain consistent.
 
-程式可能持續運作，需求與 Code 的對應卻逐步消失。
+The program may continue to operate, but the correspondence between requirements and code gradually disappears.
 
-這可以稱為「語意侵蝕」。
+This can be called "semantic erosion."
 
-## AI 要自己維護，需要的不只是更多 Code Context
+## AI needs more than just additional code context to maintain itself.
 
-讓 AI 讀取更多檔案確實有幫助，但完整 Repository 仍然主要呈現「現在如何實作」。
+Having AI read more files is indeed helpful, but the entire repository still primarily presents "how to implement it now."
 
-AI 還需要取得：
+AI also needs to obtain:
 
 - Requirement Context；
 - Business Policy；
@@ -173,34 +173,33 @@ AI 還需要取得：
 - Accepted Trade-off；
 - Known Uncertainty。
 
-只有這些資訊可被下一次執行取得，AI 才能區分：
+Only when this information can be obtained during the next execution can AI distinguish between:
 
-- 現有結構是刻意設計，還是歷史偶然；
-- 相似 Code 應該共用，還是必須分離；
-- 大型流程是 God Function，還是完整的 Consistency Boundary；
-- 新需求應建立抽象，還是只需要局部實作。
+- Is the existing structure intentionally designed or a historical coincidence?
+- Should similar code be shared or must it be separated?
+- Is a large process a God Function or a complete Consistency Boundary?
+- Should new requirements be abstracted, or do they only need to be partially implemented?
 
-## AI 可以維護，但維護能力來自可取得的語意
+## AI can perform maintenance, but its maintenance capabilities stem from the available semantics.
 
-AI 能不能自己維護程式，不只取決於 Model Capability。
+Whether AI can maintain programs on its own depends not only on Model Capability.
 
-也取決於 Repository 與 Engineering Workflow 是否保存足夠的需求和設計資訊。
+It also depends on whether the Repository and Engineering Workflow contain sufficient requirements and design information.
 
 ```text
 AI Maintenance
 ≠
-反覆修改直到 Test 通過
+Iterate until the test passes
 ```
 
-更完整的定義應該是：
+A more complete definition should be:
 
 ```text
 AI Maintenance
-= 理解新的需求變動
-+ 保存既有契約
-+ 控制修改影響
-+ 維持需求與設計的對應
+= Understanding new changes in demand
++ Retain existing contracts
++ Control the impact of changes
++ Maintain alignment between requirements and design
 ```
 
-要理解這件事為什麼與 SOLID 有關，我們必須回到 SOLID 最初想解決的問題。
-
+To understand why this is relevant to SOLID, we need to go back to the problem that SOLID was originally intended to solve.
