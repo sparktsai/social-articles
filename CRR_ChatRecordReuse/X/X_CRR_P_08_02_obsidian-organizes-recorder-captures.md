@@ -6,4 +6,4 @@ Obsidian organizes maintained notes and connections over time.
 
 Keep the raw record distinct from what you currently accept as knowledge.
 
-#Obsidian #AI
+#TopicChatRecorder #Obsidian #AI

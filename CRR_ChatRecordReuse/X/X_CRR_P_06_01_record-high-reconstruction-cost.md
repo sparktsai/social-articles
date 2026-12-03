@@ -4,4 +4,4 @@ It is reconstruction cost.
 
 If repeating the background, branches, assumptions, corrections, and decisions would be expensive, the Topic may deserve a reusable record.
 
-#KnowledgeManagement #AI
+#TopicChatRecorder #KnowledgeManagement #AI

@@ -4,4 +4,4 @@ A Topic record preserves why you searched, what AI suggested, and how the source
 
 One manages sources. The other preserves inquiry context.
 
-#Zotero #Research
+#TopicChatRecorder #Zotero #Research

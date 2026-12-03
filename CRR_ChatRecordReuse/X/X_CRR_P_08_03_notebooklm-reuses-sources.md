@@ -4,4 +4,4 @@ That makes recorded conversations reusable as source material.
 
 It does not make every statement inside them true. Source-grounded analysis still depends on source quality.
 
-#NotebookLM #Research
+#TopicChatRecorder #NotebookLM #Research

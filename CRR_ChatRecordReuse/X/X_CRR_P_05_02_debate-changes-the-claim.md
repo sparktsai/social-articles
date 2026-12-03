@@ -6,4 +6,4 @@ claim → counterexample → response → failure condition → revised claim
 
 Save only the objection and you lose the reasoning that made the original position stronger.
 
-#CriticalThinking #AI
+#TopicChatRecorder #CriticalThinking #AI

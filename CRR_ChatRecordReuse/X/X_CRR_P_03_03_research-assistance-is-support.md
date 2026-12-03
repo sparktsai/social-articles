@@ -4,4 +4,4 @@ That is support—not completion.
 
 Research Assistance should preserve the query, source lead, check performed, and uncertainty remaining. Do not promote a helpful lead into a verified result.
 
-#Research #InformationLiteracy
+#TopicChatRecorder #Research #InformationLiteracy
