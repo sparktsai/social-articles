@@ -4,4 +4,4 @@ Preserve criteria, evidence, assumptions, alternatives, and reasoning.
 
 When one condition changes, you can revisit the judgment instead of repeating the whole conversation.
 
-#Analysis #DecisionMaking
+#TopicChatRecorder #Analysis #DecisionMaking

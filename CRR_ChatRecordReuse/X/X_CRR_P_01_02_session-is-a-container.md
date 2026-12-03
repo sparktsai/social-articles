@@ -4,4 +4,4 @@
 
 A session is the container. A Topic is the continuing work. Useful archives need session metadata for traceability and Topic identity for reuse.
 
-#AI #KnowledgeManagement
+#TopicChatRecorder #AI #KnowledgeManagement

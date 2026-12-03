@@ -4,4 +4,4 @@ A two-message decision with costly context might.
 
 Recording everything creates another archive. Preserve conversations for future value, not because storage is easy.
 
-#Productivity #KnowledgeManagement
+#TopicChatRecorder #Productivity #KnowledgeManagement

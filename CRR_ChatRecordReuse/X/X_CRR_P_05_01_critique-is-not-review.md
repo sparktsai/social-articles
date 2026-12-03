@@ -6,4 +6,4 @@ Critique may use interpretive criteria. Review needs traceable findings against 
 
 Calling both “feedback” hides an important difference.
 
-#Quality #HumanAI
+#TopicChatRecorder #Quality #HumanAI

@@ -4,4 +4,4 @@ It does not show the title that failed, the analogy removed, the audience that c
 
 An AI creation record can preserve those fragments for future work.
 
-#Writing #ContentCreation
+#TopicChatRecorder #Writing #ContentCreation

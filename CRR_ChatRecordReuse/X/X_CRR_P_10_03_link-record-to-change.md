@@ -4,4 +4,4 @@ Connect the Topic record to the artifact it influenced: document, ADR, issue, pu
 
 The output shows what changed. The record preserves the questions and reasoning behind the change.
 
-#Traceability #KnowledgeWork
+#TopicChatRecorder #Traceability #KnowledgeWork

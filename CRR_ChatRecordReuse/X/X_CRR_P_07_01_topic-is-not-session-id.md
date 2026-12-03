@@ -4,4 +4,4 @@ A Topic name should describe continuing work—not the technical container.
 
 “AI conversation record reuse” helps you find, continue, and connect the work across sessions.
 
-#InformationArchitecture #AI
+#TopicChatRecorder #InformationArchitecture #AI

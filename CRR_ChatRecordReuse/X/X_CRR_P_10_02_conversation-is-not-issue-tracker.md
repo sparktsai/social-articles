@@ -4,4 +4,4 @@ Keep reasoning and context in the Topic record.
 
 Move the actionable finding, owner, priority, and status into the Issue Tracker.
 
-#ProjectManagement #AI
+#TopicChatRecorder #ProjectManagement #AI

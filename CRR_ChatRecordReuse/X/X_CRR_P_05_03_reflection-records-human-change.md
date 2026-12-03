@@ -4,4 +4,4 @@ It is a record of what you believed, what experience changed, why your judgment 
 
 AI can support the questions. Human owns the reflection.
 
-#Reflection #HumanAI
+#TopicChatRecorder #Reflection #HumanAI

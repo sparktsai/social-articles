@@ -4,4 +4,4 @@ rejected titles, unused examples, abandoned structures, and revision directions.
 
 An AI creation record can become source material for future formats. Reuse the fragments; do not blindly copy the transcript.
 
-#ContentCreation #AI
+#TopicChatRecorder #ContentCreation #AI
