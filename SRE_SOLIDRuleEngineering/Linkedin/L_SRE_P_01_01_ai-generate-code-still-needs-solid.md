@@ -1,24 +1,23 @@
-AI 已經可以在幾分鐘內產生完整功能、Test 與 Refactoring。
+AI can already generate complete functionality, testing, and refactoring in just a few minutes.
 
-如果設計不好，可以叫 AI 重寫；如果程式壞了，也可以叫 AI 修正。
+If the design is poor, you can ask AI to rewrite it; if the program is broken, you can also ask AI to fix it.
 
-那麼，我們還需要 SOLID 嗎？
+So, do we still need SOLID?
 
-關鍵在於：
+The key lies in:
 
 ```text
-Code Generation Cost 下降
+Decrease in Code Generation Cost
 ≠
-Requirement Change 與 Verification Cost 消失
+Requirement Change and Verification Cost are eliminated
 ```
 
-AI 可以快速重新產生 Code，卻不能重新產生從未被保存的 Business Rule、Constraint 與 Design Rationale。
+AI can quickly regenerate code, but it cannot regenerate Business Rules, Constraints, and Design Rationales that have never been saved.
 
-SOLID 原本處理的也不是打字成本，而是需求改變時，修改是否會不必要地擴散。
+SOLID was not originally concerned with the cost of typing, but rather with whether modifications would spread unnecessarily when requirements changed.
 
-我在這篇 Article 中討論：當 Code 變得便宜，SOLID 是否仍然有價值，以及它在 AI Generate Code 時代應該位於哪裡。
+In this article, I discuss whether SOLID still has value when code becomes cheap and where it should stand in the era of AI-generated code.
 
-Article：〔發布後補上連結〕
+Article: [Link to be added after publication]
 
-如果 AI 可以隨時重寫程式，你認為「可維護的設計」會變得更重要，還是逐漸失去價值？
-
+If AI can rewrite code at any time, do you think "maintainable design" will become more important or gradually lose its value?

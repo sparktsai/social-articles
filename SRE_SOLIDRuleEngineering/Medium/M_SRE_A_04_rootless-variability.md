@@ -1,208 +1,207 @@
-# 沒有需求來源的抽象：AI 如何同時造成過度設計與 God Class
+# Abstraction Without a Source of Demand: How AI Can Lead to Both Over-Engineering and God Classes
 
-過度設計與 God Class 看起來是相反問題。
+Over-engineering and the God Class seem to be opposite problems.
 
-一個把簡單需求拆成大量 Interface、Factory、Strategy 與 Service；另一個則把所有功能塞進同一個 Class。
+One breaks down simple requirements into a large number of Interfaces, Factories, Strategies, and Services; the other stuffs all the functionalities into a single Class.
 
-但兩者可能具有相同根因：
+However, both may have the same root cause:
 
-> 設計只從目前的 Code Shape 出發，沒有回到 Requirement 與 Change Driver。
+> The design starts only from the current Code Shape, without going back to the Requirement and Change Driver.
 
-缺少需求語意時，我們既可能把不需要分離的行為拆開，也可能把應該獨立改變的政策放在一起。
+In the absence of requirement semantics, we may either separate actions that don't need to be separated or group together policies that should be changed independently.
 
-## 每一項變動性都應該有來源
+## Every change should have a source
 
-設計討論經常使用以下說法：
+The following expressions are often used in design discussions:
 
-- 這裡未來可能改變；
-- 這裡應該可以擴充；
-- 這裡需要替換實作；
-- 這裡應該隔離變動；
-- 這裡需要一個 Interface。
+- This may change in the future;
+- This should be extensible;
+- The implementation needs to be replaced here;
+- Changes should be isolated here;
+- An interface is needed here.
 
-每次出現這些說法，都可以追問：
+Whenever these statements come up, you can ask:
 
-> 這個變動來自哪一項 Requirement、Actor、Policy、Constraint 或已知 Change Scenario？
+> Which Requirement, Actor, Policy, Constraint, or known Change Scenario is this change from?
 
-### 有根的變動性
+### Rooted volatility
 
 ```text
 Requirement / Actor / Policy / Change Scenario
     ↓
 Change Driver
     ↓
-Responsibility 或 Variation Boundary
+Responsibility or Variation Boundary
     ↓
 Class / Interface / Method / Dependency Design
 ```
 
-例如，支付 Provider 的確會因市場、客戶合約與法規而改變，而且不同 Provider 有獨立發布節奏。這時建立穩定的支付契約與 Adapter Boundary 有明確依據。
+For example, payment providers do change due to market conditions, client contracts, and regulations, and different providers have their own independent release schedules. At this point, there is a clear basis for establishing a stable payment contract and an Adapter Boundary.
 
-### 無根的變動性
+### Unfounded volatility
 
 ```text
 Branch / Dependency / Similar Code / Large Method
     ↓
-推測未來可能改變
+Speculate that the future may change
     ↓
-建立 Abstraction 或拆分
+Create an Abstraction or Split
     ↓
-找不到 Requirement Source
+Requirement Source not found
 ```
 
-如果唯一理由是「以後可能會有第二種實作」，系統便為沒有證據的未來，先付出今天的複雜度。
+If the only reason is "there may be a second implementation in the future," the system is paying for today's complexity for an unsubstantiated future.
 
-這就是無根的變動性。
+This is groundless volatility.
 
-## False Split：把凝聚行為拆散
+## False Split: Breaking up cohesive behaviors
 
-AI 被要求「改善 SOLID」時，可能看到：
+When AI is asked to "improve SOLID," it might see:
 
-- Method 很長；
-- Dependency 很多；
-- 存在條件分支；
-- 有重複程式碼；
-- 直接使用 Concrete Class。
+- The method is very long;
+- Many dependencies;
+- There are conditional branches;
+- There is duplicate code;
+- Direct use of Concrete Class.
 
-接著產生：
+Then generate:
 
-- Interface；
-- Factory；
-- Strategy；
-- Repository；
-- Coordinator；
-- Event；
-- 多層 Service。
+- Interface;
+- Factory;
+- Strategy;
+- Repository;
+- Coordinator;
+- Event;
+- Multi-layer Service.
 
-這些結構不是天然錯誤。問題是它們是否對應真實變動。
+These structures are not inherently flawed. The question is whether they correspond to real changes.
 
-假設一個付款完成流程必須在同一個 Transaction 中驗證狀態、寫入付款、更新訂單與建立事件。將每一步拆成可獨立替換的 Service，可能帶來：
+Suppose a payment completion process must validate the status, record the payment, update the order, and create an event within the same transaction. Breaking down each step into independently replaceable services can lead to:
 
-- Transaction 邊界變得不清楚；
-- 呼叫順序分散在多層；
-- 錯誤與補償流程變得複雜；
-- 原本完整的 Business Invariant 被技術介面切碎。
+- Transaction boundaries become unclear;
+- The call sequence is distributed across multiple layers;
+- Error and compensation processes become complex;
+- The originally complete Business Invariant is fragmented by the technical interface.
 
-這是 False Split：結構上可以拆，語意上卻不應獨立改變。
+This is a False Split: It can be separated structurally, but its meaning should not be changed independently.
 
-## 過度設計的實際成本
+## The Real Cost of Over-Engineering
 
-過度設計不只是檔案比較多。
+Over-engineering isn't just about having more files.
 
-它會造成：
+It will cause:
 
-- 更多需要命名與理解的概念；
-- 更多間接呼叫與追蹤成本；
-- 業務流程被 Pattern 隱藏；
-- 修改簡單行為也需要跨越多層；
-- Test 大量依賴 Mock 與 Setup；
-- 預測錯誤時，抽象比原始程式更難修改。
+- More concepts that need to be named and understood;
+- More indirect calls and tracking costs;
+- Business processes are hidden by patterns;
+- Modifying simple behaviors also requires traversing multiple layers;
+- Testing relies heavily on mocks and setups;
+- When predictions are incorrect, abstractions are harder to modify than the original code.
 
-抽象不是免費的。它把某種變動假設寫進 Architecture。
+Abstraction doesn't come for free. It incorporates a certain assumption of change into the architecture.
 
-如果假設沒有需求證據，Architecture 只是在保存猜測。
+If we assume there is no evidence of demand, Architecture is merely preserving speculation.
 
-## False Cohesion：把偶然共存視為共同責任
+## False Cohesion: Treating Coincidental Coexistence as Shared Responsibility
 
-另一個方向是每次加入需求時，都選擇最短修改路徑。
+Another approach is to choose the shortest modification path each time a requirement is added.
 
 ```text
-新需求進來
-→ 找到目前最接近的 Function
-→ 加入 Branch、Dependency 或 Side Effect
-→ Test 通過
-→ 下一個需求繼續加入同一處
+New requests are coming in.
+→ Find the closest Function currently available
+→ Add Branch, Dependency, or Side Effect
+→ Test Passed
+→ Continue adding the next request to the same place
 ```
 
-長期可能形成：
+Long-term potential formation:
 
-- God Function；
-- God Class；
-- 依 Mode Flag 切換多種業務目的的 Method；
-- 同時處理 Policy、Persistence、Formatting 與 Notification 的流程；
-- 不同 Actor 的需求集中修改同一單元。
+- God Function;
+- God Class;
+- Methods that switch between multiple business purposes based on the Mode Flag;
+- Processes for Policy, Persistence, Formatting, and Notification are handled simultaneously;
+- The requirements of different Actors are concentrated in the modification of the same module.
 
-問題不只是程式很長，而是不同 Change Driver 被累積在同一個邊界。
+The problem is not just that the process is long, but that different Change Drivers are accumulated within the same boundary.
 
-如果只看現在的 Code，這些行為可能因為「已經寫在一起」而被誤認為同一責任：
+If we only look at the current code, these actions might be mistakenly considered the same responsibility because they are "already written together":
 
-> 它們屬於同一責任，因為它們位於同一個 Class；它們位於同一個 Class，因為我們認為它們屬於同一責任。
+> They belong to the same responsibility because they are in the same Class; they are in the same Class because we think they belong to the same responsibility.
 
-這是一個封閉循環。
+This is a closed loop.
 
-## 相似程式碼可能同時導致兩種錯誤
+## Similar code can lead to both errors at the same time.
 
-假設兩個 Function 目前使用相同公式。
+Suppose two Functions currently use the same formula.
 
-AI 可能抽取共同實作，造成 False Cohesion：兩個由不同政策驅動的行為被綁在一起。
+AI may extract common implementations, leading to False Cohesion: two actions driven by different policies are tied together.
 
-但 AI 也可能將一個完整流程中的相似步驟，各自包裝成數層抽象，造成 False Split。
+However, AI can also encapsulate similar steps within a complete process into separate layers of abstraction, leading to a False Split.
 
-因此，「是否重複」不能直接決定「是否共用」。需要比較：
+Therefore, "whether it is a duplicate" cannot directly determine "whether it is shared." Comparison is required:
 
-- 目的；
-- 輸入與輸出；
-- 錯誤語意；
-- Side Effect；
-- Ownership；
-- Change Driver。
+- Purpose;
+- Input and output;
+- Error semantics;
+- Side Effect;
+- Ownership;
+- Change Driver.
 
-只有語意與變動來源一致，共用抽象才具有穩定基礎。
+Only when the semantics are consistent with the source of change does the shared abstraction have a stable foundation.
 
-## Function 大小不能決定責任數量
+## The size of a function does not determine the number of responsibilities
 
-面對大型 Method，錯誤問題是：
+When dealing with large methods, the problem with errors is:
 
-> 超過多少行就必須拆分？
+> How many rows must be exceeded before splitting is required?
 
-正確問題是：
+The correct question is:
 
-> 這些操作是否共同完成一個不可分割的 Use Case Result，還是分別實作由不同需求驅動的 Policy？
+> Do these operations collectively achieve an indivisible Use Case Result, or do they implement policies driven by different requirements separately?
 
-面對數個小型 Class，錯誤問題是：
+When dealing with several small classes, the problem with errors is:
 
-> Class 越小是否越符合 SRP？
+> Does a smaller class better align with SRP?
 
-正確問題是：
+The correct question is:
 
-> 每個邊界是否對應真實且相對獨立的變動原因，還是只把同一項凝聚行為拆散？
+> Does each boundary correspond to a genuine and relatively independent cause of variation, or is it simply a matter of breaking down the same cohesive behavior?
 
-## AI 為什麼會在兩個極端之間擺動？
+## Why does AI oscillate between two extremes?
 
-AI 的行為高度受任務描述影響：
+AI's behavior is highly influenced by task descriptions:
 
-- 「改善架構」可能觸發更多 Pattern 與 Abstraction；
-- 「加入功能」可能選擇最小 Diff；
-- 「移除重複」可能合併不同 Policy；
-- 「不要過度設計」可能保留已混合多個 Change Driver 的大型單元；
-- 「保持 Function 簡短」可能拆散 Transaction 或 Invariant。
+- "Improving the architecture" may trigger more patterns and abstractions;
+- "Adding features" may involve choosing the smallest Diff;
+- "Remove Duplication" may merge different Policies;
+- "Don't over-design" may retain large modules that have multiple Change Drivers mixed together;
+- "Keep Functions Short" may split up Transactions or Invariants.
 
-這些指令都只描述期待的 Code Shape，沒有提供需求判定依據。
+These instructions only describe the expected Code Shape and do not provide a basis for determining requirements.
 
-AI 需要知道的不是固定往哪個方向移動，而是：
+What AI needs to know is not which direction to move in, but rather:
 
-- 哪些需求共同構成同一目的？
-- 哪些變動原因彼此獨立？
-- 哪些一致性要求禁止拆分？
-- 哪些已知變體足以支持抽象？
-- 哪些內容目前仍不確定？
+- Which requirements together constitute the same objective?
+- Which reasons for change are independent of each other?
+- Which consistency requirements prohibit splitting?
+- Which known variants are sufficient to support abstraction?
+- What aspects are still uncertain at this time?
 
-## 好設計不是更多或更少抽象
+## Good design is neither more nor less abstract
 
-Requirement-first 並不主張一律拆分，也不替大型 Function 辯護。
+Requirement-first does not advocate for splitting functions across the board, nor does it defend large functions.
 
-它要避免兩種錯誤：
+It seeks to avoid two mistakes:
 
-1. 把應該共同改變、共同維持一致性的行為拆開。
-2. 把只是目前放在一起、實際由不同需求驅動的行為視為同一責任。
+1. Separating behaviors that should change together and maintain consistency together.
+2. Treating behaviors that are currently grouped together but are actually driven by different needs as the same responsibility.
 
-所以設計的核心問題不是：
+So, the core question of design is not:
 
-> 我們應該建立多少 Class 與 Interface？
+> How many classes and interfaces should we create?
 
-而是：
+Instead:
 
-> 每個邊界是否有真實需求來源？每個變動軸是否有根？
+> Does each boundary have a real source of demand? Does each axis of change have a root?
 
-下一篇將進入整個系列最重要的轉折：傳統 SOLID 預設人類理解需求；當使用者變成 AI，這個隱含前提還成立嗎？
-
+The next article will delve into the most significant turning point in the entire series: Traditional SOLID principles assume human understanding of requirements. But when users become AI, does this implicit premise still hold true?

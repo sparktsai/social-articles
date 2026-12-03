@@ -1,32 +1,32 @@
-# SOLID for AI 不只是把五項原則寫進 Prompt
+# SOLID for AI Is More Than Putting Five Principles in a Prompt
 
-如果 AI Generate Code 仍然需要 SOLID，最直接的做法似乎是把五項原則加入 Prompt：
+If AI-generated code still needs to adhere to SOLID, the most straightforward approach seems to be adding the five principles to the prompt:
 
-> 請遵守 SRP、OCP、LSP、ISP 與 DIP，產生容易維護的程式碼。
+> Follow SRP, OCP, LSP, ISP, and DIP to produce code that is easy to maintain.
 
-AI 通常能理解這段要求，也能產生看起來合理的 Class、Interface 與 Dependency Structure。
+AI can usually understand this request and generate Class, Interface, and Dependency Structure that appear reasonable.
 
-但這還不是 SOLID for AI。
+But this isn't SOLID for AI yet.
 
-因為 SOLID 的關鍵概念——Responsibility、Reason to Change、Extension、Substitution、Client 與 Policy——都需要需求語意才能判斷。
+This is because the key concepts of SOLID – Responsibility, Reason to Change, Extension, Substitution, Client, and Policy – all require requirement semantics for their determination.
 
-## SOLID for Human 的隱含前提
+## Implicit Assumptions of SOLID for Humans
 
-傳統 SOLID 預設使用者是人類開發者。
+Traditional SOLID implicitly assumes that its user is a human developer.
 
-人類可以：
+Humans can:
 
-- 與 Stakeholder 討論需求；
-- 理解業務背景；
-- 知道過去的設計決策；
-- 辨識可能的 Change Driver；
-- 對模糊資訊提出問題；
-- 記得團隊接受的 Trade-off；
-- 在原則衝突時作出情境判斷。
+- Discuss requirements with stakeholders;
+- Understand the business context;
+- Be aware of past design decisions;
+- Identify potential Change Drivers;
+- Ask questions about unclear information;
+- Remember the trade-offs accepted by the team;
+- Make situational judgments when principles conflict.
 
-所以一句「一個 Class 應該只有一個變動原因」可以保持高度濃縮。
+Therefore, the statement "A class should have only one reason to change" can remain highly concise.
 
-Reason 從哪裡來，預設由人類理解。
+Where does reason come from? It is assumed to be understood by humans.
 
 ```text
 SOLID for Human
@@ -34,94 +34,94 @@ SOLID for Human
 + Human Semantic Judgment
 ```
 
-## AI 缺少同樣的語意來源
+## AI lacks the same semantic sources
 
-AI 只能使用當次執行中可取得的：
+AI can only use what's available during the current execution:
 
-- Prompt；
-- Code；
-- Test；
-- Issue；
-- 文件；
-- Current Diff；
-- Repository 內可搜尋資訊。
+- Prompt;
+- Code;
+- Test;
+- Issue;
+- File;
+- Current Diff;
+- Searchable information within the repository.
 
-如果 Design Rationale 存在人類記憶、過去會議、Chat 或沒有載入的文件，對當次 AI 而言，它實際上不存在。
+If the Design Rationale contains human memories, past meetings, chats, or documents that have not been loaded, they effectively do not exist for that particular AI session.
 
-於是模型只能從 Code Shape 推測 Responsibility 與 Change Driver。
+Therefore, the model can only infer Responsibility and Change Driver from Code Shape.
 
-這就是 SOLID for AI 必須處理的核心差異。
+This is the core difference that SOLID for AI must address.
 
-## 第一個轉變：從 Code-first 到 Requirement-first
+## The First Shift: From Code-First to Requirement-First
 
-一般 AI SOLID Review 可能採用：
-
-```text
-讀取 Code
-→ 找出 Branch、Dependency 與大型 Method
-→ 推測 Responsibility 與 Variation
-→ 建議拆分或抽象
-```
-
-SOLID for AI 應該改為：
+A typical AI SOLID Review may involve:
 
 ```text
-取得 Requirement、Actor、Policy 與 Constraint
-→ 辨識 Change Driver
-→ 映射到程式單元
-→ 檢查 Responsibility 與 Variation Boundary
-→ 評估修改影響
+Read Code
+→ Identify Branches, Dependencies, and Large Methods
+→ Infer Responsibility and Variation
+→ Suggest splitting or abstracting
 ```
 
-Code 仍然是必要證據，但不能成為需求語意的唯一來源。
+SOLID for AI should be changed to:
 
-## 第二個轉變：區分程式推論與需求語意推論
+```text
+Obtain Requirements, Actors, Policies, and Constraints
+→ Identify Change Drivers
+→ Map to program unit
+→ Check Responsibility and Variation Boundary
+→ Assess the impact of the change
+```
 
-AI 能從 Code 看見：
+Code is still necessary evidence, but it cannot be the sole source of requirement semantics.
 
-- Branch；
-- Dependency；
-- Call Graph；
-- Duplicate Code；
-- Method 大小；
-- Interface 與 Inheritance。
+## The Second Shift: Distinguishing Programmatic Reasoning from Requirement-Based Semantic Reasoning
 
-這些是結構訊號。
+What AI can see from the code:
 
-需求語意則需要回答：
+- Branch;
+- Dependency;
+- Call Graph;
+- Duplicate Code;
+- Method size;
+- Interface and Inheritance.
 
-- 誰會要求改變？
-- 為什麼改變？
-- 哪一項 Policy 會改變？
-- 哪些行為必須一起改變？
-- 哪些行為應該彼此獨立？
-- 哪些契約必須保持？
+These are structural signals.
 
-因此，AI 的設計判斷至少要區分：
+The semantic requirements need to be answered:
+
+- Who will request the change?
+- Why change?
+- Which policy will change?
+- Which behaviors must change together?
+- Which behaviors should be independent of each other?
+- Which contracts must be maintained?
+
+Therefore, AI's design judgments must at least distinguish between:
 
 ### Code Fact
 
-可以由 Repository 直接確認的事實，例如某個 Method 呼叫三個 Dependency。
+Facts that can be directly confirmed by the Repository, such as a Method calling three Dependencies.
 
 ### Requirement Fact
 
-由 Requirement、Acceptance Criteria 或已確認決策支持的事實。
+Facts supported by Requirements, Acceptance Criteria, or confirmed decisions.
 
 ### Semantic Inference
 
-從 Code、Test 與 Caller 推測的語意，例如某個 Branch 可能代表不同 Policy。
+Semantics inferred from Code, Test, and Caller, such as a Branch that may represent different Policies.
 
 ### Missing Context
 
-可能改變結論，但目前無法取得的資訊。
+Information that might change the conclusion but is currently unavailable.
 
-AI 不能把「存在 Branch」直接寫成「存在獨立 Strategy」。
+AI cannot directly write "there is a Branch" as "there is an independent Strategy."
 
-## 第三個轉變：每一項變動性都必須有根
+## The Third Transformation: Every Change Must Have a Foundation
 
-每個 Responsibility、Variation Point、Extension Point 與 Abstraction，都應該可以回答：
+Each Responsibility, Variation Point, Extension Point, and Abstraction should be able to answer:
 
-> 它來自哪個 Actor、Requirement、Policy、Constraint 或 Change Scenario？
+> Which Actor, Requirement, Policy, Constraint, or Change Scenario does it come from?
 
 ```text
 Requirement Source
@@ -130,43 +130,43 @@ Requirement Source
 → Code Structure
 ```
 
-如果找不到 Requirement Source，這項變動性可能只是從 Code Shape 想像出來的。
+If no Requirement Source can be found, this variability may simply be imagined from the Code Shape.
 
 ```text
 Branch / Similar Code / Large Method
-→ 推測未來可能改變
-→ 建立 Abstraction
-→ 找不到 Requirement Source
+→ Speculate on possible future changes
+→ Create Abstraction
+→ Requirement Source not found
 ```
 
-這是無根的變動性。
+This is unfounded volatility.
 
-它會讓系統為沒有證據的未來，先付出今天的複雜度。
+It causes the system to pay for today's complexity for a future with no evidence.
 
-## 第四個轉變：允許不確定性
+## The Fourth Shift: Allowing for Uncertainty
 
-AI 通常被期待提供完整答案。
+AI is often expected to provide complete answers.
 
-但設計分析經常缺少：
+However, design analyses often lack:
 
-- 外部 Caller；
-- Business Policy；
-- Ownership；
-- Change History；
-- Transaction Constraint；
-- 完整 Requirement。
+- External Caller;
+- Business Policy;
+- Ownership;
+- Change History;
+- Transaction Constraint;
+- Complete Requirement.
 
-在這些情況下，合理結論可能是：
+In these circumstances, a reasonable conclusion may be:
 
-> 目前可以確認結構訊號，但不足以證明存在獨立變動軸。
+> Currently, structural signals can be confirmed, but they are not sufficient to prove the existence of an independent axis of variation.
 
-SOLID for AI 必須允許 Unknown 與 Uncertain，而不是把缺少 Context 自動轉換成 Pass 或 Fail。
+SOLID for AI must allow for the Unknown and the Uncertain, rather than automatically converting a lack of Context into a Pass or Fail.
 
-## 第五個轉變：保存 Design Rationale
+## The Fifth Shift: Preserving the Design Rationale
 
-AI 維護需要的不只是最新 Code。
+AI maintenance requires more than just the latest code.
 
-它還需要：
+It also requires:
 
 - Requirement Context；
 - Architecture Decision；
@@ -175,30 +175,30 @@ AI 維護需要的不只是最新 Code。
 - Accepted Trade-off；
 - Known Uncertainty。
 
-否則下一個 Agent 仍然只能從 Code 重新猜測需求。
+Otherwise, the next agent will still only be able to infer the requirements from the code.
 
-AI 可以重新產生 Code，卻不能重新產生從未被保存的 Design Rationale。
+AI can regenerate code, but it cannot regenerate Design Rationale that has never been saved.
 
-## 第六個轉變：同時支援 Human 與 Agent Legibility
+## The Sixth Transformation: Simultaneously Supporting Human and Agent Legibility
 
-傳統可維護性主要關心：
+The main concerns of traditional maintainability are:
 
-> 下一位 Human Developer 是否能理解與修改系統？
+> Can the next Human Developer understand and modify the system?
 
-AI 時代還要增加：
+The AI era will also bring:
 
-> 下一個 AI Agent 是否能取得足夠語意，知道邊界為什麼存在？
+> Will the next AI Agent be able to acquire sufficient semantics to understand why boundaries exist?
 
-因此，可維護性包含：
+Therefore, maintainability includes:
 
-1. **Human Legibility**：人類能理解 Code、Design 與 Change Impact。
-2. **Agent Legibility**：AI 能取得 Requirement、Constraint 與 Boundary Rationale。
+1. **Human Legibility**: Humans can understand the Code, Design, and Change Impact.
+2. **Agent Legibility**: AI can obtain Requirements, Constraints, and Boundary Rationales.
 
-只有固定的程式結構，不代表 Agent Legibility。真正重要的是結構與需求之間的關係是否可取得。
+Having a fixed program structure alone does not equate to Agent Legibility. What truly matters is whether the relationship between the structure and the requirements is accessible.
 
-## SOLID for AI 的組成
+## The Components of SOLID for AI
 
-可以將兩者的差異整理為：
+The differences between the two can be summarized as follows:
 
 ```text
 SOLID for Human
@@ -218,62 +218,62 @@ SOLID for AI
 
 ### Accessible Requirement Context
 
-讓 AI 能取得 Actor、Use Case、Policy、Constraint、Acceptance Criteria 與 Change Scenario。
+Enable AI to access Actors, Use Cases, Policies, Constraints, Acceptance Criteria, and Change Scenarios.
 
 ### Bounded Inference
 
-限制模型不能把結構訊號直接當成需求事實。
+Constraint models cannot directly treat structural signals as demand facts.
 
 ### Traceable Evidence
 
-讓 Responsibility 與 Abstraction 能追溯到需求或已確認的變動來源。
+Enable Responsibility and Abstraction to be traced back to the requirements or the identified sources of changes.
 
 ### Explicit Uncertainty
 
-缺少 Context 時，保留未知，而不是創造確定答案。
+When context is lacking, leave it as unknown instead of creating a definitive answer.
 
 ### Persistent Design Rationale
 
-讓下一個 Agent 不必重新猜測某個 Boundary 為什麼存在。
+This way, the next agent won't have to guess why a certain boundary exists.
 
-## SOLID 的新地位
+## SOLID's new status
 
-SOLID 過去主要是一套 Human Design Principle：
+SOLID was primarily a set of Human Design Principles in the past:
 
 ```text
-Human 理解需求
-→ Human 進行設計
-→ SOLID 協助組織 Code
+Human Understanding Needs
+→ Designed by Human
+→ SOLID helps organize code
 ```
 
-AI 時代，SOLID 需要進一步成為 Requirement–Design Alignment Principle：
+In the AI era, SOLID needs to further evolve into the Requirement–Design Alignment Principle:
 
 ```text
-需求語意
+Requirement Semantics
 → Change Driver
 → Responsibility / Variation Boundary
-→ 程式結構
-→ 持續驗證兩者是否對應
+→ Program Structure
+→ Continuously verify whether the two correspond to each other
 ```
 
-這不是增加更多規則，也不是要求 AI 產生更多 Class 與 Interface。
+This isn't about adding more rules or asking AI to generate more classes and interfaces.
 
-它要求我們把過去存在人類腦中、會議中與團隊經驗中的語意，轉換成 Human 與 AI 都能取得的工程 Context。
+It requires us to transform the semantics that have existed in human minds, meetings, and team experiences into an engineering context that is accessible to both humans and AI.
 
-## 最後的問題
+## Final question
 
-SOLID for AI 的重點，不是讓 AI 更像一位熟悉 Design Pattern 的開發者。
+The key point of SOLID for AI is not to make AI more like a developer who is familiar with Design Patterns.
 
-而是讓它在做出設計判斷前，能回答：
+Instead, it should be able to answer the following questions before making design decisions:
 
-- 這項 Responsibility 的需求來源是什麼？
-- 這個 Variation Point 的 Change Driver 是什麼？
-- 這個 Abstraction 隔離哪一種已知變動？
-- 哪些內容只是推論？
-- 哪些資訊目前仍然缺少？
+- What is the source of the requirement for this Responsibility?
+- What is the Change Driver for this Variation Point?
+- What kind of known change does this Abstraction isolate?
+- What content is merely speculation?
+- What information is still missing at the moment?
 
-SOLID 過去協助 Human 控制需求變動造成的程式修改。
+SOLID has previously assisted Human in managing program modifications resulting from changing requirements.
 
-SOLID for AI 還必須控制模型如何推論變動，並保存 Requirement 與 Design 之間的關係。
+SOLID for AI must also control how the model infers changes and preserve the relationship between Requirements and Design.
 
-相關 Repository：[NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)
+Related Repository: [NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)

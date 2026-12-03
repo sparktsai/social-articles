@@ -1,148 +1,148 @@
-# SOLID 不是五條程式規則：從 OO、RUP 到可維護性
+# SOLID Is Not Five Coding Rules: From OO and RUP to Maintainability
 
-談到 SOLID，我們通常從五個字母開始：SRP、OCP、LSP、ISP、DIP。
+When it comes to SOLID, we usually start with five letters: SRP, OCP, LSP, ISP, and DIP.
 
-接著列出五項定義，搭配 Class、Interface、Inheritance 與 Dependency Injection 的例子。
+Next, five definitions are listed, along with examples of Class, Interface, Inheritance, and Dependency Injection.
 
-這種教法方便記憶，卻很容易讓人誤解 SOLID 的目的。開發者可能開始計算 Class 有幾個 Method、Function 有幾行、Dependency 有幾個，或檢查每個 Concrete Class 前面是否都有 Interface。
+This teaching method is easy to remember, but it can easily lead to misunderstandings about the purpose of SOLID. Developers may start counting how many methods a class has, how many lines a function has, how many dependencies there are, or checking whether each concrete class is preceded by an interface.
 
-最後，SOLID 從處理軟體變動的設計原則，變成一套程式結構外觀。
+Ultimately, SOLID is reduced from a set of design principles for managing software change to the superficial appearance of code structure.
 
-要理解 SOLID，我們不應先問五個字母分別代表什麼，而應先問：
+To understand SOLID, we shouldn't first ask what each of the five letters stands for, but rather:
 
-> 為什麼一套原本容易修改的軟體，會在持續加入需求後變得僵硬、脆弱，而且難以理解？
+> Why does a piece of software that was originally easy to modify become rigid, fragile, and difficult to understand as more and more requirements are added?
 
-## 問題從軟體變動開始
+## The problem started with a software change
 
-軟體不會在第一次交付後停止改變。
+Software doesn't stop changing after the first delivery.
 
-產品增加新功能、法規改變、外部服務升級、資料格式調整、效能要求提高、錯誤處理政策改變，甚至團隊的 Ownership 也會重新分配。
+New features are added to products, regulations change, external services are upgraded, data formats are adjusted, performance requirements are raised, error handling policies change, and even team ownership is redistributed.
 
-真正困難的通常不是第一次完成某項功能，而是第十次修改時，團隊仍能回答：
+The real challenge usually isn't implementing a feature for the first time, but rather when, after the tenth revision, the team can still answer:
 
-- 應該修改哪裡？
-- 為什麼應該修改這裡？
-- 哪些其他部分可能受到影響？
-- 哪些既有契約不能改變？
-- 如何確認修改沒有破壞其他需求？
+- Where should it be modified?
+- Why should this part be revised?
+- What other parts might be affected?
+- Which existing contracts cannot be changed?
+- How can we ensure that the modifications do not compromise other requirements?
 
-Robert C. Martin 在 2000 年的〈Design Principles and Design Patterns〉中，從 Software Rot 談起。他描述的 Rigidity、Fragility、Immobility 與 Viscosity，都不是程式碼是否美觀的問題，而是軟體在修改中逐漸失去可維護性的現象。
+In his 2000 paper "Design Principles and Design Patterns," Robert C. Martin discussed Software Rot. The Rigidity, Fragility, Immobility, and Viscosity he describes are not about whether the code is aesthetically pleasing, but rather the phenomenon of software gradually losing its maintainability during modifications.
 
-- **Rigidity**：修改一項需求會迫使許多其他部分跟著改變。
-- **Fragility**：修改一處，其他看似無關的位置卻發生問題。
-- **Immobility**：元件包含太多相依內容，難以被分離或重用。
-- **Viscosity**：錯誤但快速的修改方式，比維持設計的方式更容易。
+- **Rigidity**: Modifying one requirement forces many other parts to change as well.
+- **Fragility**: When one part is modified, problems arise in other seemingly unrelated areas.
+- **Immobility**: Components contain too many dependencies, making them difficult to separate or reuse.
+- **Viscosity**: An incorrect but quick way to make changes is easier than maintaining the design.
 
-SOLID 的背景不是「如何讓 Class 看起來更專業」，而是「如何避免軟體在需求變動中腐化」。
+The background of SOLID is not "how to make a class look more professional," but "how to prevent software from deteriorating as requirements change."
 
-參考：[Robert C. Martin, Design Principles and Design Patterns](https://objectmentor.com/resources/articles/Principles_and_Patterns.pdf)
+Reference: [Robert C. Martin, Design Principles and Design Patterns](https://objectmentor.com/resources/articles/Principles_and_Patterns.pdf)
 
-## OO 提供建立邊界的語言
+## OO provides language for setting boundaries
 
-物件導向不只是把 Function 放進 Class，也不只是使用 Inheritance。
+Object-oriented programming is not just about putting functions into classes, nor is it just about using inheritance.
 
-OO 的重要價值之一，是讓我們使用 Object、Responsibility、Collaboration 與 Interface 組織行為和狀態。
+One of the key values of OO is that it allows us to organize behaviors and states using Objects, Responsibilities, Collaborations, and Interfaces.
 
 ### Encapsulation
 
-Encapsulation 不只是把 Field 設為 `private`。更重要的是，Object 隱藏內部決策，只透過穩定契約與其他 Object 協作。
+Encapsulation is not just about setting the Field to `private`. More importantly, an object conceals its internal decision-making and collaborates with other objects solely through stable contracts.
 
-當內部資料表示或演算法改變時，修改不必擴散到所有使用者。
+When internal data representations or algorithms change, the modifications do not have to be propagated to all users.
 
 ### Abstraction
 
-Abstraction 讓 Client 依賴它真正需要的能力，不必知道每個實作細節。
+Abstraction allows the Client to rely on the capabilities it truly needs without having to know every implementation detail.
 
-但抽象不是越多越好。只有當某項語意需要被多個使用者穩定依賴，或存在值得隔離的變動來源時，抽象才有工程價值。
+However, more abstraction is not necessarily better. Abstraction only has engineering value when a semantic element needs to be stably relied upon by multiple users or when there is a source of variability that is worth isolating.
 
 ### Polymorphism
 
-Polymorphism 允許不同實作維持共同契約。當新變體出現時，核心流程可能不必反覆加入條件判斷。
+Polymorphism allows different implementations to maintain a common contract. When new variants emerge, the core process may not need to repeatedly incorporate conditional checks.
 
-但前提是這些實作真的能遵守相同契約，而不是只有相似的 Method Signature。
+However, this is predicated on the assumption that these implementations genuinely adhere to the same contract, rather than merely possessing similar method signatures.
 
-OO 提供了建立邊界的方式，卻不保證邊界一定正確。
+OO provides a way to establish boundaries, but it does not guarantee that the boundaries are necessarily correct.
 
-一個 Class 仍可能包含數個由不同需求驅動的政策；一個 Interface 仍可能強迫 Client 依賴不需要的方法；一個 Subtype 仍可能破壞呼叫端預期。
+A class may still contain several policies driven by different requirements; an interface may still force the client to depend on methods it doesn't need; and a subtype may still violate the caller's expectations.
 
-這正是設計原則存在的原因。
+This is precisely why design principles exist.
 
-## RUP 把需求、架構與迭代連接起來
+## RUP connects requirements, architecture, and iterations
 
-Rational Unified Process（RUP）與 SOLID 不是同一層次的概念，SOLID 也不是由 RUP 推導而來。
+The Rational Unified Process (RUP) and SOLID are not concepts of the same level, nor is SOLID derived from RUP.
 
-但 RUP 提供了一個理解軟體變動的重要脈絡：
+However, RUP provides an important context for understanding software changes:
 
 - Use-case driven；
 - Architecture-centric；
 - Iterative and incremental；
 - Risk-driven。
 
-Use Case 將 Actor 的目標與系統可觀察行為連接起來。Architecture 則支撐重要 Use Case、品質要求與主要風險。Iteration 承認需求與設計不是一次完成，而會在實作及驗證中逐步釐清。
+Use Cases connect the Actor's goals with the system's observable behavior. Architecture supports critical Use Cases, quality requirements, and key risks. Iteration acknowledges that requirements and design are not completed in one go but are gradually clarified through implementation and verification.
 
-IBM 對 RUP 的說明指出，Use Case 不只用來收集需求，也會在分析、測試、迭代規劃與維護過程中持續被引用。
+IBM's description of RUP indicates that Use Cases are not only used to gather requirements but are also continuously referenced during analysis, testing, iterative planning, and maintenance.
 
-參考：[IBM, RUP and Requirements Management](https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rupcmm.pdf)、[RUP Best Practices](https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rup_bestpractices.pdf)
+References: [IBM, RUP, and Requirements Management](https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rupcmm.pdf), [RUP Best Practices](https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rup_bestpractices.pdf)
 
-這提供了一個重要提醒：
+This serves as an important reminder:
 
-> 程式結構不能與需求來源分離理解。
+> The structure of a program cannot be understood separately from the source of its requirements.
 
-當我們判斷一個 Method 是否具有單一責任時，不能只看它做了幾個步驟。需要知道它支援哪個 Use Case、完成什麼結果、哪些操作必須共同維持一致性，以及哪些政策由不同需求驅動。
+When determining whether a method has a single responsibility, we cannot simply look at how many steps it performs. We need to know which Use Case it supports, what results it achieves, which operations must maintain consistency together, and which policies are driven by different requirements.
 
-## SOLID 如何回應需求變動
+## How SOLID responds to changing requirements
 
-五項原則可以放回同一個問題理解：
+The five principles can be applied to the same problem understanding:
 
-> 當需求改變時，系統能否以合理成本完成修改，而不讓影響不必要地擴散？
+> When requirements change, can the system be modified at a reasonable cost without allowing the impact to spread unnecessarily?
 
-### SRP：分離不同的變動原因
+### SRP: Separate different reasons for change
 
-SRP 不是要求一個 Class 只能執行一個技術動作，而是不要讓不同 Actor、Policy 或 Requirement 的變動被迫修改同一個設計單元。
+SRP doesn't require a class to perform only one technical action. Rather, it means that changes to different Actors, Policies, or Requirements shouldn't force modifications to the same design unit.
 
-### OCP：隔離已知的變動軸
+### OCP: Isolate known axes of variation
 
-OCP 不是要求所有程式預先建立 Extension Point，而是當某種變動已經被證實會反覆發生時，新增變體不必持續破壞穩定核心。
+Instead of requiring all programs to pre-build Extension Points, OCP allows for the addition of variants without continuously disrupting the stable core when a certain change has been proven to occur repeatedly.
 
-### LSP：替換不能破壞需求契約
+### LSP: Replacement must not violate the requirements contract
 
-如果 Subtype 改變前置條件、結果、副作用或錯誤行為，呼叫端就必須知道具體實作。表面上的抽象便沒有真正隔離變動。
+If the Subtype changes the preconditions, results, side effects, or erroneous behavior, the caller must be aware of the specific implementation. Superficial abstraction does not truly isolate changes.
 
-### ISP：不同 Client 的需求不應被綁在一起
+### ISP: The needs of different clients should not be lumped together.
 
-Interface 應該由使用者需要的能力形成，而不是把提供者能做的所有事情集中成一份大型契約。
+The interface should be shaped by the capabilities that users need, rather than consolidating everything the provider can do into one large contract.
 
-### DIP：穩定政策不應被易變細節控制
+### DIP: Stable policies should not be governed by volatile details
 
-資料庫、Framework、Vendor API 或傳輸技術改變時，不應迫使核心 Business Policy 跟著重寫。
+When databases, frameworks, vendor APIs, or transmission technologies change, the core Business Policy should not be forced to be rewritten accordingly.
 
-但這不代表每個 Concrete Class 前面都必須有 Interface。依賴反轉必須對應真實的政策、替換或隔離需求。
+However, this does not mean that every Concrete Class must have an Interface in front of it. Dependency inversion must correspond to real policies, substitutions, or isolation requirements.
 
-## 可維護性不是程式碼外觀
+## Maintainability is not about how the code looks
 
-SOLID 所追求的可維護性至少包含：
+The maintainability that SOLID strives for includes at least:
 
-- 能找到應該修改的位置；
-- 能理解修改的業務理由；
-- 能限制修改影響範圍；
-- 能保留既有契約；
-- 能獨立測試受到影響的部分；
-- 能判斷哪些行為應該一起改變；
-- 能判斷哪些需求不應互相牽連。
+- Be able to identify where changes should be made;
+- Can understand the business rationale for the modification;
+- Can limit the scope of the impact of the modification;
+- Can retain existing contracts;
+- Be able to independently test the affected parts;
+- Can determine which behaviors should be changed together;
+- Can determine which requirements should not be intertwined.
 
-因此，一個大型 Method 不一定違反 SRP，一個小型 Class 也不一定符合 SRP。
+Therefore, a large method does not necessarily violate the SRP, and a small class does not necessarily comply with the SRP.
 
-真正的問題是：
+The real question is:
 
-> 當需求改變時，哪些程式單元會因為哪些原因被修改？
+> When requirements change, which program modules will be modified and for what reasons?
 
-## 從需求變動重新理解 SOLID
+## Reinterpreting SOLID in light of changing requirements
 
-如果不知道系統會因什麼原因改變，就無法可靠判斷什麼設計比較容易維護。
+If you don't know why the system will change, you can't reliably judge which design is easier to maintain.
 
-Change Driver 可能來自不同 Actor、Business Policy、法規、外部系統、失敗語意、品質要求、Ownership 或 Release Cadence。
+Change Drivers may come from different Actors, Business Policies, regulations, external systems, failure semantics, quality requirements, Ownership, or Release Cadence.
 
-因此，合理的推導方向應該是：
+Therefore, the logical direction of reasoning should be:
 
 ```text
 Requirement Source
@@ -154,11 +154,10 @@ Responsibility / Variation Boundary
 Package / Class / Interface / Method
 ```
 
-SOLID 不是從最後一層的程式結構開始打分數，而是幫助我們檢查：程式邊界是否合理反映需求變動。
+SOLID doesn't start scoring from the last layer of the program structure, but instead helps us check whether the program boundaries reasonably reflect changes in requirements.
 
-這也是 AI Generate Code 出現後，SOLID 必須被重新討論的原因。
+This is also why SOLID needs to be re-examined following the emergence of AI-generated code.
 
-AI 可以快速產生看起來符合五項原則的結構。但如果它不知道真正的 Change Driver，這些 Interface、Strategy 與 Service 究竟是在隔離需求變動，還是在模仿 SOLID 的外觀？
+AI can quickly generate a structure that appears to comply with the five principles. But if it doesn't know the real Change Driver, are these Interfaces, Strategies, and Services actually isolating changes in requirements, or are they just mimicking the appearance of SOLID?
 
-下一篇將討論：當程式碼的生產速度與生產者都改變後，SOLID 是否仍然重要。
-
+The next article will discuss whether SOLID principles still matter when both the speed at which code is produced and the producers of the code change.

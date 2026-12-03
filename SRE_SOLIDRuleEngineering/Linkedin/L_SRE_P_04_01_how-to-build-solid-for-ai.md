@@ -1,10 +1,10 @@
-把 SRP、OCP、LSP、ISP、DIP 寫進 Prompt，就能讓 AI 遵守 SOLID 嗎？
+Can AI adhere to SOLID principles by including SRP, OCP, LSP, ISP, and DIP in the prompt?
 
-AI 確實能產生更小的 Class、更多 Interface，以及看起來合理的分層。
+AI can indeed generate smaller classes, more interfaces, and seemingly reasonable layering.
 
-但 SOLID 的關鍵概念——Responsibility、Reason to Change、Extension、Client 與 Policy——都需要需求語意才能判斷。
+However, the key concepts of SOLID — Responsibility, Reason to Change, Extension, Client, and Policy — all require requirement semantics for evaluation.
 
-因此，SOLID for AI 需要的不只是 Design Principles，還包括：
+Therefore, SOLID for AI requires not only Design Principles but also:
 
 - Accessible Requirement Context
 - Bounded Inference
@@ -12,9 +12,8 @@ AI 確實能產生更小的 Class、更多 Interface，以及看起來合理的�
 - Explicit Uncertainty
 - Persistent Design Rationale
 
-我在這篇 Article 中整理 SOLID for AI 必須完成的六個轉變，以及它為什麼應從 Code Rules 轉向 Requirement–Design Alignment。
+In this article, I outline the six transformations that SOLID for AI must undergo and why it should shift from Code Rules to Requirement–Design Alignment.
 
-Article：〔發布後補上連結〕
+Article: [Link to be added after publication]
 
-如果要讓 AI 作出可靠的設計判斷，你認為最難外顯化的是 Requirement、Change Driver，還是 Design Rationale？
-
+If you want AI to make reliable design decisions, which do you think is the most difficult to externalize: Requirements, Change Drivers, or Design Rationale?
