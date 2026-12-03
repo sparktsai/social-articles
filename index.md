@@ -1,11 +1,11 @@
 # 系列文章
 
-## Enterprise AI in the Field
+## Case Study — Enterprise AI in the Field
 
 ### Linkedin
 
-- [What AI Adoption Actually Looks Like Inside a Software Company](EIF_EnterpriseAIInField/Linkedin/L_EIF_A_01_company-ai-adoption.md)
-- [What Happens When AI Customer Service Is Added to Years of Existing Systems?](EIF_EnterpriseAIInField/Linkedin/L_EIF_A_02_customer-service-ai-adoption.md)
+- [What AI Adoption Actually Looks Like Inside a Software Company](CS_CaseStudy/Linkedin/L_EIF_A_01_company-ai-adoption.md)
+- [What Happens When AI Customer Service Is Added to Years of Existing Systems?](CS_CaseStudy/Linkedin/L_EIF_A_02_customer-service-ai-adoption.md)
 
 ## History Review
 
