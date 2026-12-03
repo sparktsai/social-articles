@@ -6,6 +6,13 @@
 
 - [What AI Adoption Actually Looks Like Inside a Software Company](CS_CaseStudy/Linkedin/L_EIF_A_01_company-ai-adoption.md)
 - [What Happens When AI Customer Service Is Added to Years of Existing Systems?](CS_CaseStudy/Linkedin/L_EIF_A_02_customer-service-ai-adoption.md)
+- [After RAG, What Should the First Agent Do?](CS_CaseStudy/Linkedin/L_EIF_A_03_rag-first-agent.md)
+
+### X
+
+- [Case A: What Actually Changed When AI Entered Software Development?](CS_CaseStudy/X/X_EIF_A_01_engineer-owns-the-product.md)
+- [Case B: What Happens When AI Enters an Existing Customer-Service Stack?](CS_CaseStudy/X/X_EIF_A_04_customer-service-information.md)
+- [Case C: What Should the First Agent Do After RAG?](CS_CaseStudy/X/X_EIF_A_07_rag-knowledge-layer.md)
 
 ## History Review
 
