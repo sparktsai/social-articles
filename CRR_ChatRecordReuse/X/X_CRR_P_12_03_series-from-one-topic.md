@@ -4,4 +4,5 @@ The record did not create them automatically.
 
 Selection, correction, verification, organization, and transformation realized the value.
 
-The full case: [[MEDIUM_09_LINK]]
+The full case: 👇 
+https://medium.com/@spark.tsai/from-one-ai-discussion-to-a-reusable-knowledge-asset-60f4ffd8fc16?sharedUserId=spark.tsai
