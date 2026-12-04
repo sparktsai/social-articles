@@ -2,4 +2,5 @@ A Topic recorder has one upstream job: preserve selected Human–AI interaction 
 
 Other tools organize notes, verify sources, track work, and version artifacts. Capture is not the whole system.
 
-Topic Chat Recorder: https://capafy.ai/zh-hant/agent/topic-chat-recorder
+Topic Chat Recorder: 👇 
+https://gum.co/u/xoyyaen2
