@@ -18,6 +18,9 @@
 於是有了將對話依主題整理成不同 markdown 的動作
 這也是後來自行開發了 Topic Chat Recorder Skill 的源頭
 
+> 整理中的 Enterprise AI Knowledge Management 論文
+> raw -> concept -> knowledge item
+
 # 第四階段：再利用-重構
 - 依主題將內容放入 Obsidian，並建立關聯
 - 將整理完的內容放入 NotebookLM，並持續透過 NotebookLM 的問答、報告、心智等完善缺失的部份
