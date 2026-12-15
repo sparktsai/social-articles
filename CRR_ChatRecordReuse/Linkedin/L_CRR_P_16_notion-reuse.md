@@ -11,6 +11,7 @@ One selected TCR record can become:
 
 The Card answers “what happened?” The Todo answers “what happens next?”
 
-Read the full Medium article: [[MEDIUM_LINK]]
+Read the full Medium article: 👇
+https://medium.com/@spark.tsai/how-to-reuse-ai-conversations-in-notion-348d160c7ea4?sharedUserId=spark.tsai
 
-#Notion #Productivity #HumanAI
+#Notion #Productivity #HumanAI #TopicChatRecorder

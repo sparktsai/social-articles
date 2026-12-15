@@ -19,6 +19,7 @@ The Topic Summary should show:
 - possible topic drift;
 - and the next justified reuse.
 
-Read the full Medium article: [[MEDIUM_LINK]]
+Read the full Medium article: 👇
+https://medium.com/@spark.tsai/how-to-summarize-a-topic-without-losing-its-direction-553585758f4f?sharedUserId=spark.tsai
 
 #KnowledgeManagement #HumanAI #TopicChatRecorder
