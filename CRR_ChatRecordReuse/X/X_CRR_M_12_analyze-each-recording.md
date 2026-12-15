@@ -5,4 +5,5 @@ Human role, AI role, contract, content meaning, reusable material, verification 
 
 Then write the Topic Summary.
 
-More: [[MEDIUM_LINK]]
+More:  👇
+https://medium.com/@spark.tsai/analyze-each-ai-conversation-before-you-reuse-it-23f9b6475a55?sharedUserId=spark.tsai
