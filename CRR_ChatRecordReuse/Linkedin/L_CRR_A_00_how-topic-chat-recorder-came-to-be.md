@@ -1,6 +1,6 @@
 # How Topic Chat Recorder Came to Be
 
-![From scattered AI conversations to a topic-based recorder](L_CRR_A_13.png)
+![From scattered AI conversations to a topic-based recorder](L_CRR_A_00.png)
 
 ![From Record to reusable work: the rotated counterclockwise five-stage TCR workflow](../TCR_workflow_spiral_5_stages_ccw_90.png)
 

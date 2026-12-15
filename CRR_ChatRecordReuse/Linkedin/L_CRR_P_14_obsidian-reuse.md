@@ -13,6 +13,7 @@ Use a TCR Markdown record to create:
 
 The source record stays intact. New notes express what the Human currently understands.
 
-Read the full Medium article: [[MEDIUM_LINK]]
+Read the full Medium article: 👇
+https://medium.com/@spark.tsai/how-to-reuse-ai-conversations-in-obsidian-0e358f9aaa1b?sharedUserId=spark.tsai
 
-#Obsidian #KnowledgeManagement #HumanAI
+#Obsidian #KnowledgeManagement #HumanAI #TopicChatRecorder

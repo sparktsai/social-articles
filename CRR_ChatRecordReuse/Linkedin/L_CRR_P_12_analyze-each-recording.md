@@ -14,6 +14,7 @@ One Recording may contain Inquiry, Learning, Analysis, Creation, and Review. Tha
 
 Only after each Recording is analyzed should we write a Topic Summary.
 
-Read the full Medium article: [[MEDIUM_LINK]]
+Read the full Medium article: 👇
+https://medium.com/@spark.tsai/analyze-each-ai-conversation-before-you-reuse-it-23f9b6475a55?sharedUserId=spark.tsai
 
 #ArtificialIntelligence #HumanAI #TopicChatRecorder

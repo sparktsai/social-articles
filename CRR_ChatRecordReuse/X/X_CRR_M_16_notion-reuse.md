@@ -7,4 +7,5 @@ Notion can turn a TCR conversation into visible work:
 
 The transcript remains context. The reuse artifact creates movement.
 
-More: [[MEDIUM_LINK]]
+More: 👇
+https://medium.com/@spark.tsai/how-to-reuse-ai-conversations-in-notion-348d160c7ea4?sharedUserId=spark.tsai
