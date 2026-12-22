@@ -155,6 +155,8 @@ Do not begin with dictionary definitions, a complete history lesson, or generic 
 
 Give every section a descriptive heading and a single argumentative purpose. Prefer concrete decisions, roles, artifacts, evidence, and failure conditions over abstract claims.
 
+Medium does not reliably render Markdown tables. Do not use Markdown table syntax in a Medium story. Convert comparisons into descriptive subheadings with bullets or short paragraphs; if a visual comparison is essential, use an accessible image or diagram with a caption and ALT text.
+
 For technical subjects, ask:
 
 - Who defines the boundary?
@@ -255,6 +257,7 @@ Revise until all applicable checks pass.
 - Filler, repetition, generic AI prose, and inflated certainty are removed.
 - Technical language improves precision rather than signaling expertise.
 - Formatting, images, and code improve comprehension.
+- The story contains no Markdown tables; comparisons use subheadings, bullets, or short paragraphs that render reliably in Medium.
 
 ### Distribution and integrity
 
