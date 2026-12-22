@@ -63,16 +63,37 @@ When the model sees "one reason to change," it may only be able to infer the Rea
 
 ## Differences between SOLID for Humans and SOLID for AI
 
-| Audience | SOLID for Humans | SOLID for AI |
-|---|---|---|
-| Source of Meaning | Human understanding of needs and business context | Limited by the context available at the time |
-| Change Driver | Can be identified through communication, experience, and organizational knowledge | Must be provided; otherwise, it can only be labeled as an inference |
-| Purpose of the Principles | To guide human design decisions | To simultaneously constrain the model's reasoning and generative behavior |
-| Dealing with ambiguity | Can ask, discuss, and take responsibility for judgments | Tends to fill in missing semantics on its own |
-| Design Memory | Long-term memory exists in individuals and teams | Not necessarily retained across sessions or agents |
-| Common Biases | Influenced by experience, time, and personal preferences | Prone to overgeneralization based on common patterns |
-| Maintenance Target | Primarily serves the next human | Simultaneously serves both the human and the next AI |
-| Core Deliverable | Maintainable Code Structure | Code Structure plus Accessible Semantic Context |
+- **Source of Meaning**
+  - **SOLID for Humans:** Human understanding of needs and business context.
+  - **SOLID for AI:** Limited by the context available at the time.
+
+- **Change Driver**
+  - **SOLID for Humans:** Can be identified through communication, experience, and organizational knowledge.
+  - **SOLID for AI:** Must be provided; otherwise, it can only be labeled as an inference.
+
+- **Purpose of the Principles**
+  - **SOLID for Humans:** To guide human design decisions.
+  - **SOLID for AI:** To simultaneously constrain the model's reasoning and generative behavior.
+
+- **Dealing with ambiguity**
+  - **SOLID for Humans:** Can ask, discuss, and take responsibility for judgments.
+  - **SOLID for AI:** Tends to fill in missing semantics on its own.
+
+- **Design Memory**
+  - **SOLID for Humans:** Long-term memory exists in individuals and teams.
+  - **SOLID for AI:** Not necessarily retained across sessions or agents.
+
+- **Common Biases**
+  - **SOLID for Humans:** Influenced by experience, time, and personal preferences.
+  - **SOLID for AI:** Prone to overgeneralization based on common patterns.
+
+- **Maintenance Target**
+  - **SOLID for Humans:** Primarily serves the next human.
+  - **SOLID for AI:** Simultaneously serves both the human and the next AI.
+
+- **Core Deliverable**
+  - **SOLID for Humans:** Maintainable Code Structure.
+  - **SOLID for AI:** Code Structure plus Accessible Semantic Context.
 
 This is not to say that humans necessarily understand needs, while AI is definitely incapable of understanding them.
 
