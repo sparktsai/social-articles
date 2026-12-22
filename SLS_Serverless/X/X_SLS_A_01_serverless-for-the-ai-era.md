@@ -1,76 +1,116 @@
-# Serverless 不是沒有 Server：它是一次資源生命週期的重新設計
+# Serverless Is Not the Absence of Servers: A Brief Introduction to a Cloud Computing Model
 
-Serverless 最容易被誤解的地方，是它的名字。
+![Serverless on-demand execution illustration](X_SLS_A_01_serverless-for-the-ai-era.png)
 
-它不是「沒有 Server」。
+Serverless is easy to misunderstand because of its name.
 
-所有程式仍然需要運算、記憶體、網路與儲存。改變的是：這些底層資源不再由產品團隊直接長期持有與維護，而是交給雲端平台依需求配置、擴展與管理。
+It does not mean that servers have disappeared. Every application still needs compute, memory, networking, storage, and a runtime. The change is in responsibility: the cloud platform provisions, scales, patches, and operates more of the underlying capacity, while the application team focuses on behavior, events, data, and service boundaries.
 
-所以 Serverless 不是程式語言，也不是某種特殊語法。它是一種雲端運算概念、架構選擇與部署模型。
+Serverless is not a programming language or a special syntax. It is a cloud-computing concept, an architectural choice, and a deployment model.
 
-## 它解決的是什麼問題？
+## What problem does Serverless address?
 
-傳統 Server-based 架構常把兩件事綁在一起：
-
-```text
-應用程式要存在
-=
-Server 必須持續被持有
-```
-
-但很多工作並不是持續發生的。
-
-Webhook 只在事件到達時執行。
-
-檔案轉換只在檔案上傳後執行。
-
-排程任務只在特定時間執行。
-
-流量尖峰也不會平均分布在每一秒。
-
-Serverless 重新安排這個關係：事件發生時才配置執行資源，事件完成後由平台管理後續生命週期。
-
-它因此減少部分容量規劃與基礎設施維運工作，也讓「實際使用多少」更直接地影響資源分配與計費。
-
-## 它不是所有情況的答案
-
-Serverless 值得評估的工作，通常是：
-
-- 間歇性或波動性負載；
-- 事件驅動、可以拆成清楚執行單元；
-- 團隊不想自行管理 OS、Runtime 與容量；
-- 產品仍在探索，尚未知道穩定負載。
-
-長時間執行、持續高負載、極低延遲、需要常駐記憶體或特殊 GPU 的工作，可能更適合 VM、Container 或 Hybrid。
-
-Serverless 還會帶來 Cold Start、Timeout、Concurrency、State、Observability 與成本預測等新問題。
-
-## 它從哪裡來？
-
-Serverless 沒有單一人物可以代表完整的發明歷史。
-
-Google App Engine 在 2008 年提供託管式應用平台；Ken Fromm 在 2012 年公開討論「serverless」；AWS Lambda 在 2014 年把事件觸發的函式執行帶進主流雲端產品；後續研究開始系統性討論它的經濟與架構影響。
-
-真正重要的不是誰先命名，而是這條工程路徑：
+Traditional server-based architecture ties application operation to a capacity plan:
 
 ```text
-觀察資源閒置
-→ 找到需求與 Server 生命週期的錯位
-→ 提出按需配置的抽象
-→ 形成事件、函式與託管 Runtime
-→ 用成本、效能與可靠性驗證
+Expected traffic
+        ↓
+Servers reserved in advance
+        ↓
+Idle capacity when demand is low
 ```
 
-這也是 AI 時代值得研究的地方。
+When demand spikes, the team must scale capacity quickly. When demand falls, the reserved resources may remain underused. The team also owns more of the operating system, runtime, patching, monitoring, deployment, and capacity lifecycle.
 
-AI 不只是要選擇 Server、Container 或 Serverless。
+Serverless changes the relationship:
 
-更深的問題是：未來 AI 能不能從新的工程問題出發，創造一個我們還沒有名字的抽象，將它實作、驗證，最後變成可以被其他人使用的架構知識？
+```text
+An event, request, or schedule arrives
+        ↓
+The platform allocates execution resources
+        ↓
+The execution ends and capacity can be released
+```
 
-這個系列會從 Serverless 的概念、歷史、AI 的架構選擇、架構創造，以及 neeFactory 的資源效益評估 Skill，逐步展開。
+The result is not “free computing.” It is a different allocation and operations model. Cost, latency, concurrency, retry behavior, observability, and provider dependency still need to be designed and measured.
 
-參考：
+![Fixed capacity compared with on-demand execution](X_SLS_A_01_serverless-capacity-model.png)
 
-- [AWS: What is Serverless Computing?](https://aws.amazon.com/what-is/serverless-computing/)
-- [AWS Lambda 發布公告](https://aws.amazon.com/jp/about-aws/whats-new/2014/11/13/introducing-aws-lambda/)
+The visual distinction is important: Serverless does not remove infrastructure. It changes when capacity is allocated and how much of its lifecycle the application team must operate directly.
+
+## What does the platform not remove?
+
+Serverless moves infrastructure responsibility; it does not remove engineering responsibility. The application still needs explicit decisions about:
+
+- state and data consistency;
+- retry safety and idempotency;
+- timeouts, concurrency, and backpressure;
+- observability across distributed services;
+- identity, permissions, and data protection;
+- cost limits and failure behavior.
+
+The platform may start an execution automatically, but it cannot decide whether a duplicate event is safe, whether a timeout is acceptable, or whether a data flow meets the system's security boundary. Those remain architecture and product decisions.
+
+## Serverless has several layers
+
+### Concept
+
+The platform manages underlying computing resources and provides execution on demand.
+
+### Architecture
+
+The system is composed of events, requests, functions, managed services, and explicit data flows.
+
+### Deployment model
+
+Teams deploy code and configuration without directly managing the lifecycle of every underlying machine.
+
+### Programming model
+
+Event-driven, stateless, or short-lived execution is common, although the exact model depends on the services used.
+
+### Language and syntax
+
+There is no universal Serverless programming language. Python, JavaScript, Java, and other runtimes can implement Serverless workloads. The application follows platform contracts such as handlers, events, permissions, timeouts, concurrency, and resource limits.
+
+## Serverless is broader than FaaS
+
+Function as a Service is an important implementation of Serverless, but the terms are not identical.
+
+Serverless can also include managed APIs, storage, messaging, databases, workflow engines, and managed container runtimes. FaaS emphasizes function execution; Serverless describes the broader architectural and operational model in which infrastructure capacity is managed more by the platform.
+
+## A brief history
+
+Serverless emerged from several converging directions rather than one invention:
+
+- managed application platforms reduced direct machine management;
+- virtualization and cloud computing made capacity more elastic;
+- event-driven systems separated execution from continuous process ownership;
+- the term “Serverless” became widely visible with AWS Lambda in 2014;
+- later research examined its economic and architectural trade-offs.
+
+The important historical change was a shift in the unit of responsibility:
+
+```text
+Own and operate capacity continuously
+        ↓
+Declare application behavior and constraints
+        ↓
+Let the platform allocate capacity around demand
+```
+
+## When is Serverless a good fit?
+
+It is worth considering for APIs with irregular traffic, webhooks, scheduled jobs, event processing, file pipelines, and early products whose demand is still uncertain.
+
+It may be a poor fit for long-running jobs, consistently high utilization, extremely strict latency, specialized hardware, resident memory, or workloads that require extensive runtime control. VMs, containers, dedicated clusters, or a hybrid design may be more appropriate.
+
+The right question is not “Is Serverless better than servers?”
+
+It is:
+
+> Is this workload worth handing more capacity and infrastructure lifecycle responsibility to the platform?
+
+- [AWS: What is Serverless Computing?](https://aws.amazon.com/what-is-serverless-computing/)
+- [AWS: Introducing AWS Lambda](https://aws.amazon.com/jp/about-aws/whats-new/2014/11/13/introducing-aws-lambda/)
 - [Serverless Computing: Economic and Architectural Impact](https://doi.org/10.1145/3106237.3117767)

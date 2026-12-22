@@ -1,41 +1,85 @@
-# AI 能不能像 Serverless 一樣，創造新架構？
+# Can AI Create an Architecture?
 
-這不是「AI 會不會寫程式」的問題。
+![Architecture selection and architecture innovation illustration](X_SLS_P_01_03_can-ai-create-an-architecture.png)
 
-Serverless 的關鍵，不只是把函式放到雲端，而是重新抽象一個問題：
+Serverless is a useful starting point for a larger question: can AI create a new architecture, or can it only select from architectures humans have already named?
 
-```text
-資源閒置
-→ 需求與 Server 生命週期綁定
-→ 運算可以依需求配置
-→ 事件、函式、託管 Runtime
-```
+Serverless itself was more than a new deployment command. It separated application behavior from the continuous lifecycle of the servers that run it. That was a change in abstraction, not only a change in tooling.
 
-這裡包含：
+![Architecture selection compared with architecture innovation](X_SLS_P_01_03_architecture-selection-vs-innovation.svg)
 
-1. 發現現象；
-2. 找到根因；
-3. 建立抽象；
-4. 推導架構；
-5. 實作與驗證。
+The diagram makes the distinction visible: selection stays within a known solution space; innovation must create and validate a new one.
 
-今天的 AI 很會組合已知技術、生成 PoC、執行測試與模擬。
-
-但一個新名稱、一張新圖，可能只是既有知識換一種排列。
-
-可以先區分四個層次：
+## AI-assisted architecture design
 
 ```text
-人類提問，AI 用既有架構
-人類提問，AI 提出新架構
-AI 發現問題，AI 提出架構
-AI 發現問題、創造概念、實作、驗證、泛化
+Requirements
+        ↓
+Monolithic | Microservices | Serverless
+        ↓
+Architecture Selection
 ```
 
-最後一層才接近「架構創造」。
+This is already valuable. AI can inspect requirements, characterize a workload, compare familiar patterns, and produce an implementation plan. But the search remains inside a solution space that humans have already named.
 
-它還必須證明：問題可重複、抽象不是換名、實作有效、結果可重現，而且別人能批判與延伸。
+## AI-driven architecture innovation
 
-AI 產生新架構的那一天，重點不會是它用了多少服務。
+```text
+Observe Phenomena
+        ↓
+Discover Problems
+        ↓
+Identify Root Causes
+        ↓
+Create Abstraction
+        ↓
+Form New Concept
+        ↓
+Derive Architecture
+        ↓
+Implement & Validate
+```
 
-重點會是：它是否創造了新的解空間。
+The second flow is different because it must create a useful way to describe the problem before it can derive the architecture. It is not simply choosing a better item from a menu.
+
+## What changes in a Low-Code and No-Code world?
+
+Low Code, No Code, and AI-generated software lower the implementation barrier. A user may no longer need to write every function or review every line of code.
+
+That does not remove the need for creation. Humans still need to decide:
+
+- which phenomenon is worth solving;
+- what the real problem is;
+- which rules and invariants must hold;
+- what data, permissions, and failure behavior are acceptable;
+- what outcome counts as success.
+
+The material of creation shifts from classes and functions toward problems, abstractions, workflows, constraints, and acceptance criteria.
+
+## What does review mean when nobody reviews every line?
+
+The review target moves from code shape to system evidence:
+
+```text
+Define the problem
+→ Confirm constraints and invariants
+→ Compare the concepts proposed by AI
+→ Observe data, permissions, and failure behavior
+→ Validate scenarios and exceptions
+→ Judge cost, risk, and value
+```
+
+A human does not need to understand every generated line. But someone must be able to answer:
+
+- What problem does this system actually solve?
+- Which assumptions did AI make?
+- What happens when an event is duplicated or delayed?
+- Which data leaves the system?
+- What changes when the business rule changes?
+- Which evidence shows that the design works?
+
+AI has not demonstrated architecture creation merely because it generated a new name or diagram. The proposed abstraction must be more than a renamed existing pattern. It must be implementable, produce a measurable improvement, survive validation, and remain understandable enough for others to challenge and reuse.
+
+If AI only chooses among Monolith, Microservices, and Serverless, it is performing Architecture Selection.
+
+If it can observe a new problem, create an abstraction, derive an architecture, implement it, validate it, and generalize the result, it is beginning to approach Architecture Innovation.

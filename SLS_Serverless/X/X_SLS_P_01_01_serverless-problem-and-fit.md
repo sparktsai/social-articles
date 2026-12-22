@@ -1,39 +1,47 @@
-# Serverless 的歷史，不是從 Lambda 開始
+# Serverless Did Not Begin with Lambda
 
-Lambda 是產品里程碑，不是問題的起點。
+![Serverless history and architecture evolution illustration](X_SLS_P_01_01_serverless-problem-and-fit.png)
 
-問題早就在：
+Lambda made Serverless visible, but it did not create the underlying problem.
 
-> 為什麼沒有請求時，計算資源仍然要被持有？
+The deeper question was:
 
-傳統架構把 Application 與 Server 綁在一起。
+> Can application behavior be separated from continuous ownership of the infrastructure capacity that runs it?
 
-為了高峰預留容量，平常可能閒置。
-
-為了持續可用，團隊要管理 OS、Runtime、Patch、擴展與監控。
-
-Serverless 的核心抽象是：
+Before “Serverless” became a common label, several directions were already converging:
 
 ```text
-Application 的生命週期
-不必等於
-Server 的持有生命週期
+Physical servers
+        ↓
+Virtual machines
+        ↓
+Managed application platforms
+        ↓
+Functions and event-driven services
 ```
 
-Google App Engine 於 2008 年推出託管式應用平台；Ken Fromm 在 2012 年的文章讓 Serverless 成為早期公開討論的概念；AWS Lambda 在 2014 年把事件驅動函式執行帶入主流雲端。
+Each step reduced a different burden. Virtual machines reduced hardware coupling. Managed platforms reduced operating-system and runtime work. Functions and event-driven services reduced the need to reserve a complete execution environment for every application component.
 
-它適合 Webhook、檔案轉換、排程、訊息處理、IoT 與流量波動大的 API。
+The problem was never only “How do we run code?” It was also:
 
-它不保證適合長時間執行、持續高負載、極低延遲或需要常駐 GPU 的工作。
+- How much capacity should be reserved?
+- How quickly can the system respond to a spike?
+- How much idle infrastructure are we willing to pay for?
+- Which operations work should every product team own?
+- What is the smallest unit that can be deployed and scaled independently?
 
-Serverless 不是「比較現代的 Server」。
+Google App Engine, introduced in 2008, was an important managed-platform milestone. Ken Fromm's 2012 article helped popularize the term “Serverless.” AWS Lambda, announced in 2014, made event-driven function execution a mainstream cloud product. Later research examined the economic and architectural consequences more systematically.
 
-它是在重新安排：
+The history is useful because it shows that Serverless is not merely a new packaging format for code. It is a response to an operational and economic trade-off:
 
 ```text
-資源何時配置？
-誰負責維護？
-成本依什麼計算？
+Continuous capacity ownership
+        vs.
+On-demand execution managed by the platform
 ```
 
-歷史的重點，不是名詞，而是從資源錯位中產生新抽象的過程。
+Serverless is often a good candidate for bursty APIs, webhooks, scheduled jobs, event processing, file pipelines, and workloads with uncertain demand.
+
+It is not automatically better for long-running processes, stable high utilization, strict latency, specialized hardware, or workloads that need deep runtime control. Containers, VMs, or a hybrid architecture may be the more efficient choice.
+
+Lambda is an important milestone. It is not the whole history, and it is not the definition of Serverless.

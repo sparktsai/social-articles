@@ -1,59 +1,149 @@
-# AI 能像 Serverless 一樣，創造一個新的架構嗎？
+# Can AI Create an Architecture? From Serverless to a Low-Code and No-Code World
 
-這個問題不能只用「AI 會不會寫程式」回答。
+![Architecture selection and architecture innovation illustration](L_SLS_P_01_03_can-ai-create-an-architecture.png)
 
-Serverless 的重要性，不只是有人把函式部署到雲端，而是有人把一個反覆出現的問題重新抽象：
+Serverless is a useful starting point because it was not simply a new way to deploy code to the cloud.
 
-```text
-資源閒置
-    ↓
-需求與 Server 生命週期被綁定
-    ↓
-運算可以在需求發生時才配置
-    ↓
-事件、函式、託管 Runtime、按量使用
-```
+It represented a different way of thinking: could the application lifecycle and the server lifecycle, which had traditionally been tied together, be separated?
 
-這裡包含至少五件不同的事：發現現象、辨識根因、提出抽象、建立架構、驗證效益。
+That distinction reveals two very different kinds of AI architecture capability.
 
-今天的 AI 已經能夠：
+![Architecture selection compared with architecture innovation](L_SLS_P_01_03_architecture-selection-vs-innovation.svg)
 
-- 讀取大量程式與設定；
-- 從監控資料找出模式；
-- 組合已知技術；
-- 生成架構圖與 PoC；
-- 執行測試與成本試算；
-- 依結果修改實作。
+The diagram makes the distinction visible: selection stays within a known solution space; innovation must create and validate a new one.
 
-但這不等於它已經能創造新的架構概念。
+## AI-Assisted Architecture Design: choosing within a known solution space
 
-一個新的名稱、一張不同的方塊圖，或把五種既有服務重新排列，都可能只是既有知識的重組。
-
-我會先把能力分成四層：
-
-1. 人類提出問題，AI 使用既有架構；
-2. 人類提出問題，AI 組合或提出新架構；
-3. AI 從系統現象中發現問題，再提出架構；
-4. AI 發現問題、創造概念、完成實作與驗證，並泛化成可重複使用的工程知識。
-
-前兩層已經很常見。第三層可以透過工具與資料逐步探索。第四層仍然需要非常嚴格的證據，因為它不只是生成結果，而是要證明：
-
-- 問題不是只存在於單一案例；
-- 抽象不是既有概念的換名；
-- 實作真的改善了可觀察的指標；
-- 其他人能在不同情境中重現結果；
-- 新概念能夠被批判、修正與延伸。
-
-還有一個實驗困難：如果要求現在的 LLM「不要知道 Serverless」，它可能早已在訓練資料中看過相關概念。這會讓「AI 重新發現 Serverless」的實驗受到知識污染。
-
-比較嚴謹的做法，是限制可用知識、提供陌生系統與原始觀測資料，要求 AI 完成：
+The first pattern is already familiar:
 
 ```text
-觀察 → 問題定義 → 根因假設 → 新抽象 → 架構 → PoC → Benchmark → 泛化
+Requirements
+        ↓
+Monolithic    Microservices    Serverless
+        ↓
+Architecture Selection
 ```
 
-如果 AI 只能在既有選單中挑選 Serverless，它是在做架構選擇。
+AI reads the requirements, understands the existing system, compares familiar alternatives, and selects the one that appears to fit the cost, performance, reliability, and operational constraints.
 
-如果它能從新的問題中創造我們原本沒有命名的解空間，它才開始接近架構創造。
+This is valuable, but its nature is clear: **it is a decision inside an existing architecture solution space.**
 
-而真正的判定，不能依靠 AI 自己宣稱「這是創新」。必須依靠可重現的限制、對照組、實作與證據。
+AI can compare names, patterns, and services much faster than a human architect could organize them manually. But it is still combining concepts that already exist.
+
+## AI-Driven Architecture Innovation: creating a new solution space
+
+The second capability does not start with a list of known answers. It starts with an observation:
+
+```text
+Observe Phenomena       | Observe phenomena
+        ↓
+Discover Problems       | Discover problems
+        ↓
+Identify Root Causes    | Identify root causes
+        ↓
+Create Abstraction      | Create an abstraction
+        ↓
+Form New Concept        | Form a new concept
+        ↓
+Derive Architecture     | Derive an architecture
+        ↓
+Implement & Validate    | Implement and validate
+```
+
+The difference is not simply that the second flow has more steps.
+
+The first flow assumes that a solution already exists. The second has to create a new language for describing the problem.
+
+That leads to the question I actually want to explore:
+
+> Will AI merely select existing architectures faster, or will it eventually create new architectural concepts from engineering phenomena?
+
+## If AI cannot create, who will?
+
+This question becomes more important in a Low-Code and No-Code world.
+
+When AI can generate screens, workflows, data models, integrations, and deployment configuration directly, users may no longer need to write code line by line.
+
+But “not writing code” does not mean “not creating.”
+
+If AI can only use existing components and architectures, humans still need to decide:
+
+- Which phenomenon is worth improving?
+- What is the real problem?
+- Which needs have not been stated explicitly?
+- Which rules must not be broken?
+- What outcome counts as success?
+- What is fundamentally different from the existing way of doing things?
+
+A person can participate in creation without understanding code. The material of creation simply changes. It is no longer primarily classes, functions, and APIs; it becomes problems, concepts, rules, workflows, constraints, and acceptance criteria.
+
+## Can someone participate in software creation without reviewing code?
+
+They can avoid reviewing code line by line, but they cannot avoid reviewing system behavior and outcomes.
+
+In the AI era, the human role may shift from:
+
+```text
+Reading every line of code
+```
+
+to:
+
+```text
+Define the problem
+→ Confirm requirements and constraints
+→ Compare the concepts proposed by AI
+→ Observe system behavior
+→ Validate scenarios and exceptions
+→ Judge cost, risk, and value
+```
+
+A non-technical user can ask AI or another inspection tool:
+
+- Does the system actually follow the workflow I described?
+- Which data is stored or transmitted?
+- What happens when something fails?
+- Why does this solution need these external services?
+- Under what conditions will the cost increase?
+- Which parts will be affected when the rules change?
+
+This does not outsource review completely to AI. It expands the object of review from code shape to system evidence.
+
+A human does not need to know how every line is written, but must know what they want, what they will not accept, and how to determine whether AI actually delivered it.
+
+## Will Low Code and No Code make creation easier?
+
+They will lower the implementation barrier, but they will not automatically lower the difficulty of creating concepts.
+
+Previously, an idea had to be translated into code before it could become a working system. Now AI can help perform that translation. More people can turn problems into working prototypes, and the group of people who can create software becomes larger.
+
+But if users only choose from the options AI provides, creation remains inside the existing solution space.
+
+New concepts often come from seeing a phenomenon differently, naming the root cause differently, and creating a relationship between things that were not previously connected.
+
+Human creativity in the AI era may therefore appear less in writing more code and more in:
+
+- noticing a problem others missed;
+- forming a different abstraction;
+- proposing a new way to use a system;
+- defining a new standard for value and acceptance;
+- turning a one-off solution into a reusable method.
+
+## What must AI prove before we call it architecture creation?
+
+AI cannot claim innovation simply because it generated a new name or a new diagram.
+
+We still need to ask:
+
+1. Is the problem real and repeatable?
+2. Is the abstraction more than a renamed existing concept?
+3. Does it actually create a different solution space?
+4. Can the architecture be implemented rather than merely described?
+5. Does the implementation improve cost, reliability, performance, or changeability?
+6. Can other people understand, reproduce, and challenge it in different contexts?
+
+If AI can only choose among Monolith, Microservices, and Serverless, it is performing Architecture Selection.
+
+If it can derive an abstraction that did not previously exist, implement it, validate it, revise it, and generalize it, it is beginning to approach Architecture Innovation.
+
+And if AI does not yet have that creative capability, humans remain the creators. Their creative work gradually moves from “writing every line of code” toward defining problems, inventing concepts, designing rules, and validating outcomes.

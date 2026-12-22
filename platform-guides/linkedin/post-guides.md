@@ -6,6 +6,10 @@
 
 > LinkedIn Feed 由數百項訊號做個人化排序，沒有任何單一格式、互動或 Premium 方案能保證 organic reach。個人與 Page Posts 可以付費 boost，但 boost 後屬於廣告分發，必須與 organic performance 分開分析。
 
+### 發佈內容的表格限制
+
+本指南的內部說明可以使用 table；但是，任何要發布到 LinkedIn 的 Post 正文或 thread 內容，都不可使用 Markdown table 或其他表格排版。需要比較或對照時，改用小標題、條列、編號步驟或短段落。此規則也適用於 AI 產生的草稿。
+
 ## 目錄
 
 1. [功能與格式](#1-功能與格式)

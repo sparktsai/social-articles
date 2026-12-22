@@ -6,6 +6,10 @@
 
 > 沒有任何寫法能保證 organic reach。LinkedIn Feed 會依內容、會員 profile、network、activity 與長期互動做個人化推薦；Article 與 Newsletter 也可以成為付費廣告素材。本文將 organic、subscriber distribution 與 paid amplification 分開處理。
 
+### 發佈內容的表格限制
+
+本指南的內部說明可以使用 table；但是，任何要發布到 LinkedIn 的 Article、Newsletter 或 Post 正文，都不可使用 Markdown table 或其他表格排版。需要比較或對照時，改用小標題、條列、編號步驟或短段落。此規則也適用於 AI 產生的草稿。
+
 ## 目錄
 
 1. [Article 與 Newsletter 的定位](#1-article-與-newsletter-的定位)

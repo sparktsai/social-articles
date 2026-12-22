@@ -13,6 +13,10 @@ Read [articles-guide.md](articles-guide.md) completely before drafting or review
 
 If current X product behavior, eligibility, formatting, or recommendation guidance matters, verify it against official X sources before writing. Distinguish official statements from inferences. Never promise reach, virality, or algorithmic promotion.
 
+## No-table output rule
+
+Do not use Markdown tables or table-shaped alignment in publish-ready X Article, Post, or thread content. Convert comparisons, mappings, and schedules into headings, bullets, numbered steps, or short paragraphs. Tables in internal platform-guide reference material are allowed; this rule applies to the content being published, including AI-generated drafts.
+
 ## Gather the brief
 
 Derive these fields from the user's request and supplied materials:

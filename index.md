@@ -60,19 +60,19 @@
 
 | # | Article | Post |
 | --- | --- | --- |
-| 01 | [Serverless 不是沒有 Server：從按需運算到 AI 時代的架構選擇](SLS_Serverless/Linkedin/L_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless 的歷史，不是從 Lambda 開始](SLS_Serverless/Linkedin/L_SLS_P_01_01_serverless-problem-and-fit.md) |
-|  |  | [如果沒有指定 Serverless，AI 會主動使用它嗎？](SLS_Serverless/Linkedin/L_SLS_P_01_02_will-ai-choose-serverless.md) |
-|  |  | [AI 能像 Serverless 一樣，創造一個新的架構嗎？](SLS_Serverless/Linkedin/L_SLS_P_01_03_can-ai-create-an-architecture.md) |
-|  |  | [如果要評估 neeFactory 要不要 Serverless，AI Skill 應該怎麼做？](SLS_Serverless/Linkedin/L_SLS_P_01_04_skill-for-serverless-efficiency.md) |
+| 01 | [Serverless Is Not the Absence of Servers: Concept, Architecture, and When to Use It](SLS_Serverless/Linkedin/L_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless Did Not Begin with Lambda](SLS_Serverless/Linkedin/L_SLS_P_01_01_serverless-problem-and-fit.md) |
+|  |  | [Can AI Choose Serverless for Users Who Do Not Understand Technology?](SLS_Serverless/Linkedin/L_SLS_P_01_02_will-ai-choose-serverless.md) |
+|  |  | [Can AI Create an Architecture? From Serverless to a Low-Code and No-Code World](SLS_Serverless/Linkedin/L_SLS_P_01_03_can-ai-create-an-architecture.md) |
+|  |  | [If We Want to Evaluate neeFactory for Serverless, What Should the AI Skill Do?](SLS_Serverless/Linkedin/L_SLS_P_01_04_skill-for-serverless-efficiency.md) |
 
 ### X
 
 | # | Article | Post |
 | --- | --- | --- |
-| 01 | [Serverless 不是沒有 Server：它是一次資源生命週期的重新設計](SLS_Serverless/X/X_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless 的歷史，不是從 Lambda 開始](SLS_Serverless/X/X_SLS_P_01_01_serverless-problem-and-fit.md) |
-|  |  | [沒有指定 Serverless，AI 會自己選嗎？](SLS_Serverless/X/X_SLS_P_01_02_will-ai-choose-serverless.md) |
-|  |  | [AI 能不能像 Serverless 一樣，創造新架構？](SLS_Serverless/X/X_SLS_P_01_03_can-ai-create-an-architecture.md) |
-|  |  | [用 Skill 評估 neeFactory 要不要 Serverless](SLS_Serverless/X/X_SLS_P_01_04_skill-for-serverless-efficiency.md) |
+| 01 | [Serverless Is Not the Absence of Servers: A Brief Introduction to a Cloud Computing Model](SLS_Serverless/X/X_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless Did Not Begin with Lambda](SLS_Serverless/X/X_SLS_P_01_01_serverless-problem-and-fit.md) |
+|  |  | [Can AI Choose Serverless for a User Who Does Not Understand Technology?](SLS_Serverless/X/X_SLS_P_01_02_will-ai-choose-serverless.md) |
+|  |  | [Can AI Create an Architecture?](SLS_Serverless/X/X_SLS_P_01_03_can-ai-create-an-architecture.md) |
+|  |  | [Using a Skill to Evaluate Whether neeFactory Should Use Serverless](SLS_Serverless/X/X_SLS_P_01_04_skill-for-serverless-efficiency.md) |
 
 ---
 
