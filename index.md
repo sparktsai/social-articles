@@ -54,6 +54,26 @@
 
 目前尚無 Article。
 
+## Serverless
+
+### Linkedin
+
+| # | Article | Post |
+| --- | --- | --- |
+| 01 | [Serverless 不是沒有 Server：從按需運算到 AI 時代的架構選擇](SLS_Serverless/Linkedin/L_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless 的歷史，不是從 Lambda 開始](SLS_Serverless/Linkedin/L_SLS_P_01_01_serverless-problem-and-fit.md) |
+|  |  | [如果沒有指定 Serverless，AI 會主動使用它嗎？](SLS_Serverless/Linkedin/L_SLS_P_01_02_will-ai-choose-serverless.md) |
+|  |  | [AI 能像 Serverless 一樣，創造一個新的架構嗎？](SLS_Serverless/Linkedin/L_SLS_P_01_03_can-ai-create-an-architecture.md) |
+|  |  | [如果要評估 neeFactory 要不要 Serverless，AI Skill 應該怎麼做？](SLS_Serverless/Linkedin/L_SLS_P_01_04_skill-for-serverless-efficiency.md) |
+
+### X
+
+| # | Article | Post |
+| --- | --- | --- |
+| 01 | [Serverless 不是沒有 Server：它是一次資源生命週期的重新設計](SLS_Serverless/X/X_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless 的歷史，不是從 Lambda 開始](SLS_Serverless/X/X_SLS_P_01_01_serverless-problem-and-fit.md) |
+|  |  | [沒有指定 Serverless，AI 會自己選嗎？](SLS_Serverless/X/X_SLS_P_01_02_will-ai-choose-serverless.md) |
+|  |  | [AI 能不能像 Serverless 一樣，創造新架構？](SLS_Serverless/X/X_SLS_P_01_03_can-ai-create-an-architecture.md) |
+|  |  | [用 Skill 評估 neeFactory 要不要 Serverless](SLS_Serverless/X/X_SLS_P_01_04_skill-for-serverless-efficiency.md) |
+
 ---
 
 # 單篇文章
