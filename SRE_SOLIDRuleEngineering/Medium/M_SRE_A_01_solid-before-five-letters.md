@@ -162,4 +162,6 @@ AI can quickly generate a structure that appears to comply with the five princip
 
 The next article will discuss whether SOLID principles still matter when both the speed at which code is produced and the producers of the code change.
 
+Related Repository: [NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)
+
 #SOLID #ObjectOrientedDesign #SoftwareArchitecture #SoftwareEngineering #Maintainability

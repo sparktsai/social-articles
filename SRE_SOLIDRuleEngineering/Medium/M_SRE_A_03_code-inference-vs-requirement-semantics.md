@@ -232,4 +232,6 @@ The most important question has therefore also changed:
 
 The next article will discuss how rootless variability arises when design cannot identify the source of this need, and why it can lead to both over-design and feature bloat.
 
+Related Repository: [NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)
+
 #SOLID #RequirementsEngineering #AICoding #SoftwareArchitecture #ChangeManagement

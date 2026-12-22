@@ -206,4 +206,6 @@ Instead:
 
 The next article will delve into the most significant turning point in the entire series: Traditional SOLID principles assume human understanding of requirements. But when users become AI, does this implicit premise still hold true?
 
+Related Repository: [NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)
+
 #SOLID #Abstraction #SoftwareArchitecture #AICoding #OverEngineering
