@@ -1,4 +1,4 @@
-# When AI Makes Code Cheap, Does SOLID Still Matter?
+# [SOLID] When AI Makes Code Cheap, Does SOLID Still Matter?
 
 The AI Coding Agent can build a project skeleton, generate several modules, add tests, and even complete a cross-file refactoring in just a few minutes.
 
@@ -203,3 +203,5 @@ It should be positioned as:
 > A set of principles to help align humans and AI with changing needs, design boundaries, and modify impacts.
 
 The next article will delve further into the differences between program inference and requirement semantic inference, and why AI might see a branch but not necessarily discern the true reason for the change.
+
+#SOLID #AICoding #SoftwareArchitecture #SoftwareEngineering #DesignPrinciples

@@ -1,4 +1,4 @@
-# SOLID Is Not Five Coding Rules: From OO and RUP to Maintainability
+# [SOLID] SOLID Is Not Five Coding Rules: From OO and RUP to Maintainability
 
 When it comes to SOLID, we usually start with five letters: SRP, OCP, LSP, ISP, and DIP.
 
@@ -161,3 +161,5 @@ This is also why SOLID needs to be re-examined following the emergence of AI-gen
 AI can quickly generate a structure that appears to comply with the five principles. But if it doesn't know the real Change Driver, are these Interfaces, Strategies, and Services actually isolating changes in requirements, or are they just mimicking the appearance of SOLID?
 
 The next article will discuss whether SOLID principles still matter when both the speed at which code is produced and the producers of the code change.
+
+#SOLID #ObjectOrientedDesign #SoftwareArchitecture #SoftwareEngineering #Maintainability
