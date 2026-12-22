@@ -204,4 +204,6 @@ It should be positioned as:
 
 The next article will delve further into the differences between program inference and requirement semantic inference, and why AI might see a branch but not necessarily discern the true reason for the change.
 
+Related Repository: [NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)
+
 #SOLID #AICoding #SoftwareArchitecture #SoftwareEngineering #DesignPrinciples
