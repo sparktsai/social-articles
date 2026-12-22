@@ -1,4 +1,4 @@
-# Abstraction Without a Source of Demand: How AI Can Lead to Both Over-Engineering and God Classes
+# [SOLID] Abstraction Without a Source of Demand: How AI Can Lead to Both Over-Engineering and God Classes
 
 Over-engineering and the God Class seem to be opposite problems.
 
@@ -205,3 +205,5 @@ Instead:
 > Does each boundary have a real source of demand? Does each axis of change have a root?
 
 The next article will delve into the most significant turning point in the entire series: Traditional SOLID principles assume human understanding of requirements. But when users become AI, does this implicit premise still hold true?
+
+#SOLID #Abstraction #SoftwareArchitecture #AICoding #OverEngineering

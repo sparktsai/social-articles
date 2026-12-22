@@ -1,4 +1,4 @@
-# The Key Difference Between SOLID for Humans and SOLID for AI Is Not Who Writes the Code
+# [SOLID] The Key Difference Between SOLID for Humans and SOLID for AI Is Not Who Writes the Code
 
 The five principles of traditional SOLID do not include a complete set of analysis procedures.
 
@@ -303,3 +303,5 @@ In the past, SOLID was mainly used to protect code and prevent it from getting o
 SOLID for AI must also protect the semantics of requirements to prevent them from being reinterpreted by the model during program generation and iterative maintenance.
 
 Related Repository: [NextEvoEco/solid-rule-engineering](https://github.com/NextEvoEco/solid-rule-engineering.git)
+
+#SOLID #AICoding #SoftwareEngineering #RequirementsEngineering #Maintainability

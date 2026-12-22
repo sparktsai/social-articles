@@ -1,4 +1,4 @@
-# AI Sees the Branch, but Not Necessarily the Reason for Change
+# [SOLID] AI Sees the Branch, but Not Necessarily the Reason for Change
 
 Suppose AI sees two branches in a method:
 
@@ -231,3 +231,5 @@ The most important question has therefore also changed:
 > It's not "How might this code change?" but rather "Which requirement justifies designing this change?"
 
 The next article will discuss how rootless variability arises when design cannot identify the source of this need, and why it can lead to both over-design and feature bloat.
+
+#SOLID #RequirementsEngineering #AICoding #SoftwareArchitecture #ChangeManagement
