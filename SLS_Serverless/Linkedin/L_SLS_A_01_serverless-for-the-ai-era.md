@@ -146,3 +146,5 @@ continuous ownership of underlying servers
 - [Google Cloud: Google App Engine launched in 2008](https://cloud.google.com/blog/products/gcp/google-cloud-platform-your-next-home-in-the-cloud/)
 - [Ken Fromm: Why The Future Of Software And Apps Is Serverless](https://medium.com/a-cloud-guru/why-the-future-of-software-and-apps-is-serverless-reprinted-from-10-15-2012-b92ea572b2ef)
 - [Adzic and Chatley: Serverless Computing: Economic and Architectural Impact](https://doi.org/10.1145/3106237.3117767)
+
+#Serverless #CloudComputing #CloudArchitecture #SoftwareArchitecture #AIEngineering

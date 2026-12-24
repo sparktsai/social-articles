@@ -51,19 +51,19 @@ Serverless 在這個系列中不是永遠正確的答案，也不是要求所有
 
 Article 提供 Serverless 的共同入口：概念定位、問題背景、適用情境、歷史脈絡與架構取捨。它不承擔後續 AI 議題的討論。
 
-### Post 1：歷史與適用情境
+### Article 2：歷史與適用情境
 
 說明 Serverless 從資源閒置、容量規劃與維運責任等問題形成，並區分適合與不適合的工作負載。
 
-### Post 2：AI 是否會主動選擇 Serverless
+### Article 3：AI 是否會主動選擇 Serverless
 
 從不懂技術的使用者出發，討論 AI 是否能最佳化合適架構、發掘隱性需求，以及用使用者能理解的方式解釋 Serverless 的取捨。
 
-### Post 3：AI 是否能創造架構
+### Article 4：AI 是否能創造架構
 
 從 AI-Assisted Architecture Design 與 AI-Driven Architecture Innovation 的差異出發，延伸到 Low Code、No Code，以及人類不逐行 Review Code 時仍如何創造、判斷與驗收軟體。
 
-### Post 4：Serverless 效益評估 Skill
+### Article 5：Serverless 效益評估 Skill
 
 把陌生系統分析轉成 System Discovery、Workload Characterization、Baseline、Alternative、Simulation、Benchmark 與 Report 的唯讀流程。neeFactory 僅作為假設案例，不代表已完成實測。
 

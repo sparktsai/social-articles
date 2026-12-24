@@ -1,6 +1,6 @@
 # Can AI Create an Architecture? From Serverless to a Low-Code and No-Code World
 
-![Architecture selection and architecture innovation illustration](L_SLS_P_01_03_can-ai-create-an-architecture.png)
+![Architecture selection and architecture innovation illustration](L_SLS_A_04_can-ai-create-an-architecture.png)
 
 Serverless is a useful starting point because it was not simply a new way to deploy code to the cloud.
 
@@ -8,7 +8,7 @@ It represented a different way of thinking: could the application lifecycle and 
 
 That distinction reveals two very different kinds of AI architecture capability.
 
-![Architecture selection compared with architecture innovation](L_SLS_P_01_03_architecture-selection-vs-innovation.svg)
+![Architecture selection compared with architecture innovation](L_SLS_A_04_architecture-selection-vs-innovation.png)
 
 The diagram makes the distinction visible: selection stays within a known solution space; innovation must create and validate a new one.
 
@@ -34,21 +34,7 @@ AI can compare names, patterns, and services much faster than a human architect 
 
 The second capability does not start with a list of known answers. It starts with an observation:
 
-```text
-Observe Phenomena       | Observe phenomena
-        ↓
-Discover Problems       | Discover problems
-        ↓
-Identify Root Causes    | Identify root causes
-        ↓
-Create Abstraction      | Create an abstraction
-        ↓
-Form New Concept        | Form a new concept
-        ↓
-Derive Architecture     | Derive an architecture
-        ↓
-Implement & Validate    | Implement and validate
-```
+![AI-driven architecture innovation flow](L_SLS_A_04_architecture-innovation-flow.png)
 
 The difference is not simply that the second flow has more steps.
 
@@ -147,3 +133,5 @@ If AI can only choose among Monolith, Microservices, and Serverless, it is perfo
 If it can derive an abstraction that did not previously exist, implement it, validate it, revise it, and generalize it, it is beginning to approach Architecture Innovation.
 
 And if AI does not yet have that creative capability, humans remain the creators. Their creative work gradually moves from “writing every line of code” toward defining problems, inventing concepts, designing rules, and validating outcomes.
+
+#AIArchitecture #Serverless #AIEngineering #LowCode #NoCode

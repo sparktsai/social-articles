@@ -1,6 +1,6 @@
 # Serverless Did Not Begin with Lambda
 
-![Serverless history and workload fit illustration](L_SLS_P_01_01_serverless-problem-and-fit.png)
+![Serverless history and workload fit illustration](L_SLS_A_02_serverless-problem-and-fit.png)
 
 Many explanations of Serverless begin with AWS Lambda.
 
@@ -56,3 +56,5 @@ Resources started when demand occurs
 That is why the history of Serverless matters in the AI era. It was not a fashionable label added to an existing system. It began with a resource problem, then became a new abstraction, architecture, and product category.
 
 References: [AWS Lambda announcement](https://aws.amazon.com/jp/about-aws/whats-new/2014/11/13/introducing-aws-lambda/) and [Serverless Computing: Economic and Architectural Impact](https://doi.org/10.1145/3106237.3117767).
+
+#Serverless #CloudComputing #CloudArchitecture #SoftwareArchitecture #AIEngineering

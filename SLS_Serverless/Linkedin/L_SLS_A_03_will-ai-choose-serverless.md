@@ -1,6 +1,6 @@
 # Can AI Choose Serverless for Users Who Do Not Understand Technology?
 
-![AI translating user needs into an architecture choice](L_SLS_P_01_02_will-ai-choose-serverless.png)
+![AI translating user needs into an architecture choice](L_SLS_A_03_will-ai-choose-serverless.png)
 
 This is not really a question about whether AI knows AWS Lambda.
 
@@ -8,7 +8,7 @@ The more interesting question is whether AI can choose an appropriate architectu
 
 I want to start with three assumptions.
 
-![Inference, alternatives, confirmation, and validation workflow](L_SLS_P_01_02_inference-not-authorization.png)
+![Inference, alternatives, confirmation, and validation workflow](L_SLS_A_03_inference-not-authorization.png)
 
 The key boundary is simple: an inferred need can produce a candidate architecture, but it is not permission to deploy one silently.
 
@@ -117,3 +117,5 @@ Your need
 If AI cannot do that, it has only selected a technology name for the user.
 
 If it can, Serverless becomes more than an architecture understood only by engineers. It becomes a product choice that ordinary users can participate in evaluating.
+
+#Serverless #AIEngineering #SoftwareArchitecture #CloudArchitecture #HumanCenteredAI
