@@ -47,7 +47,7 @@ Serverless 在這個系列中不是永遠正確的答案，也不是要求所有
 
 ## 文章結構
 
-### Article
+### Article 1：Serverless 概念與適用情境
 
 Article 提供 Serverless 的共同入口：概念定位、問題背景、適用情境、歷史脈絡與架構取捨。它不承擔後續 AI 議題的討論。
 
@@ -66,6 +66,17 @@ Article 提供 Serverless 的共同入口：概念定位、問題背景、適用
 ### Article 5：Serverless 效益評估 Skill
 
 把陌生系統分析轉成 System Discovery、Workload Characterization、Baseline、Alternative、Simulation、Benchmark 與 Report 的唯讀流程。neeFactory 僅作為假設案例，不代表已完成實測。
+
+### Medium 系列範圍
+
+Medium 版本重建為四篇可獨立閱讀的英文 story，補充因果、機制、限制與來源：
+
+1. Serverless 的概念與架構組成；
+2. Serverless 的歷史、沿革，以及它如何解決閒置容量與基礎設施責任問題；
+3. 使用 AI GenCode 時，AI 是否可能自動選擇 Serverless 架構；
+4. 在 Low Code、No Code 且人們不再逐行 Review Code 或 Design Architecture 的世界，AI 是否能自動創造適合需求的概念架構。
+
+Medium 系列目前不包含 Article 5 的 Serverless 效益評估 Skill；該篇保留給 Skill 完成後的專題導讀。
 
 ## 評估 Skill 的邊界
 

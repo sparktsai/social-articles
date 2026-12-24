@@ -66,6 +66,13 @@
 - [Can AI Create an Architecture? From Serverless to a Low-Code and No-Code World](SLS_Serverless/Linkedin/L_SLS_A_04_can-ai-create-an-architecture.md)
 - [If We Want to Evaluate neeFactory for Serverless, What Should the AI Skill Do?](SLS_Serverless/Linkedin/L_SLS_A_05_skill-for-serverless-efficiency.md)
 
+### Medium
+
+- [What Is Serverless? A Concept and Architecture Primer](SLS_Serverless/Medium/M_SLS_A_01_serverless-is-not-about-removing-servers.md)
+- [Serverless History and Evolution: The Problems Behind the Model](SLS_Serverless/Medium/M_SLS_A_02_serverless-did-not-begin-with-lambda.md)
+- [When AI Generates Code, Will It Choose Serverless Automatically?](SLS_Serverless/Medium/M_SLS_A_03_can-ai-choose-serverless.md)
+- [In a Low-Code, No-Code World, Can AI Create the Architecture for Us?](SLS_Serverless/Medium/M_SLS_A_04_can-ai-create-an-architecture.md)
+
 ### X
 
 #### Article
