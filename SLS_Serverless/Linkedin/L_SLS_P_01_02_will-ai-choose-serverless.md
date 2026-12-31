@@ -1,52 +1,119 @@
-# 如果沒有指定 Serverless，AI 會主動使用它嗎？
+# Can AI Choose Serverless for Users Who Do Not Understand Technology?
 
-我的答案是：**不一定，而且不能把「選了」當成「分析過」。**
+![AI translating user needs into an architecture choice](L_SLS_P_01_02_will-ai-choose-serverless.png)
 
-如果只對 AI 說：
+This is not really a question about whether AI knows AWS Lambda.
 
-> 請建立一個 API。
+The more interesting question is whether AI can choose an appropriate architecture for a user who does not understand technology and has never heard of Serverless.
 
-它可能回傳 Container、Monolith、Managed Service、FaaS，或一個混合架構。
+I want to start with three assumptions.
 
-AI 的選擇通常受到幾種資訊影響：
+![Inference, alternatives, confirmation, and validation workflow](L_SLS_P_01_02_inference-not-authorization.png)
 
-- Prompt 中是否提到事件、流量尖峰與按量付費；
-- Context 中是否已經使用某個雲端平台；
-- 工具與部署環境是否提供 Serverless 能力；
-- 訓練資料中哪種方案更常見；
-- 使用者是否要求低維運或快速上線。
+The key boundary is simple: an inferred need can produce a candidate architecture, but it is not permission to deploy one silently.
 
-如果這些資訊都沒有，AI 很難判斷 Serverless 是否適合。它可能選擇一個最常見、最容易解釋、最容易生成的方案，而不是真正符合工作負載的方案。
+## Assumption 1: Can AI optimize for the right architecture?
 
-這裡有一個重要區分：
+Suppose a user says:
+
+> I want a tool that automatically converts a document and sends a notification after a customer uploads it.
+
+The user does not mention servers, containers, or Serverless.
+
+AI may recognize this as event-driven work: the conversion and notification only need to run after an upload. Serverless may therefore be a reasonable candidate.
+
+But a reasonable candidate is not the same as the optimal architecture.
+
+AI still needs to know:
+
+- How many documents arrive each day?
+- How long does one conversion take?
+- Are the file sizes and formats predictable?
+- Is there a strict latency requirement?
+- Can failed work be retried safely?
+- Does the document contain sensitive data?
+- Does the system need to preserve processing state for a long time?
+- Is the team willing to depend on a specific cloud provider?
+
+Without this information, AI can propose a plausible solution, but it cannot prove that it has optimized the architecture.
+
+There is no meaningful “best” architecture without a goal. Cost, speed, reliability, privacy, operations, portability, and future change may all be optimization targets—and they often conflict.
+
+So the first assumption is better stated as:
+
+> AI can help compare and optimize architectures, provided that it has enough evidence about the goals, constraints, and workload.
+
+## Assumption 2: Can AI discover latent needs and automatically use Serverless?
+
+A user may never say:
+
+> I want capacity to scale down when there are no requests, scale automatically during a traffic spike, and avoid maintaining operating systems.
+
+They may only say:
+
+> I do not want to pay much when the system is idle, and I do not want to hire someone to maintain servers. But the system must not fail when the event starts.
+
+Those statements may contain several conditions that make Serverless relevant: low idle cost, elastic capacity, and reduced infrastructure work.
+
+AI can infer those needs from the conversation. But “discovering latent needs” must not mean silently making a decision on the user's behalf.
+
+Inferring that the user values low operations effort does not mean the user has accepted:
+
+- cold-start latency;
+- dependence on a cloud provider;
+- duplicate execution caused by event retries;
+- more difficult distributed debugging;
+- unpredictable cost during a sudden surge.
+
+AI should turn the inference into a choice the user can understand:
 
 ```text
-架構選擇
-= 在已知方案中挑一個
-
-架構分析
-= 先理解問題與限制，再比較方案
+I infer that you value low operations effort and elastic capacity.
+Serverless can support those goals,
+but it may introduce cold starts, provider dependency, and debugging complexity.
+Do you accept these trade-offs?
 ```
 
-例如，一個事件驅動、每天只有少量請求、流量偶爾暴增的工作，AI 若提出 Serverless，可能是合理候選。
+The mature behavior is not “automatically apply Serverless.” It is to turn an invisible architecture decision into an explicit choice that the user can confirm or reject.
 
-但如果它沒有先問：執行時間多長？是否有狀態？延遲上限是多少？資料庫是否同樣能彈性擴展？需要多少併發？那個建議就只是架構偏好，不是架構結論。
+## Assumption 3: Can AI explain why Serverless is being used?
 
-因此，我不會把「AI 沒有被要求使用 Serverless，卻自己提到 Lambda」直接解讀成 AI 發現了 Serverless。
+If the user does not understand technology, AI should not simply say:
 
-它可能只是重現既有知識。
+> I chose Serverless because it provides better flexibility and cost efficiency.
 
-要測試 AI 是否真的做了架構判斷，可以要求它先輸出：
+That sounds professional, but it does not help the user make a decision.
 
-1. 工作負載與生命週期；
-2. 延遲、可靠性、狀態與安全限制；
-3. Server、Container、Serverless、Hybrid 的比較；
-4. 每一個結論的證據與假設；
-5. 尚未知道的資訊；
-6. 實測或模擬的驗證計畫。
+AI should explain it in terms the user already understands:
 
-AI 是否主動選擇 Serverless，不是最有趣的問題。
+> Your workload only runs when a document is uploaded. Serverless lets the platform start the processing when it is needed, instead of keeping the same computing capacity running all the time. The trade-off is that the first request may be slower, the system depends more on the cloud provider, and costs must be monitored during a sudden increase in traffic.
 
-更有趣的是：**它能不能說明自己為什麼選，並在證據不足時拒絕過早選擇？**
+That explanation should include:
 
-這會是 AI 架構能力和架構話術之間的差別。
+1. the user's original need;
+2. the workload pattern AI observed;
+3. why Serverless may fit that pattern;
+4. the alternatives;
+5. the costs and risks of each choice;
+6. the information that is still missing;
+7. how the decision can be validated next.
+
+## Can AI make the decision for the user?
+
+For low-risk, reversible, and easy-to-test situations, AI can proactively propose Serverless as an implementation candidate.
+
+For decisions involving data, cost, compliance, long-term operations, or irreversible deployment, AI should not treat “the user did not object” as “the user agreed.”
+
+For a non-technical user, the important question is not whether AI knows Serverless. It is whether AI can translate an architecture decision into:
+
+```text
+Your need
+→ The latent goal I inferred
+→ The available architectures
+→ The trade-offs of each choice
+→ A verifiable next step
+```
+
+If AI cannot do that, it has only selected a technology name for the user.
+
+If it can, Serverless becomes more than an architecture understood only by engineers. It becomes a product choice that ordinary users can participate in evaluating.

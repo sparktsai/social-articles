@@ -15,6 +15,10 @@ When adapting a long-form X Article, read the source Article. Read [articles-gui
 
 If current X limits, features, or recommendation guidance affect the requested result, verify them against official X sources. X documentation for Longer Posts can change or disagree across pages, so check the current Help Center or composer whenever an exact limit matters. Separate official statements from strategic inference. Never promise reach, virality, or algorithmic promotion.
 
+## No-table output rule
+
+Do not use Markdown tables or table-shaped alignment in publish-ready X Post or thread content. Convert comparisons, mappings, and schedules into headings, bullets, numbered steps, or short paragraphs. Tables in internal platform-guide reference material are allowed; this rule applies to the content being published, including AI-generated drafts.
+
 ## Gather the brief
 
 Derive these fields from the request and supplied material:
