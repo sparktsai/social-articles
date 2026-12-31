@@ -1,6 +1,6 @@
 # If We Want to Evaluate neeFactory for Serverless, What Should the AI Skill Do?
 
-![Architecture trade-off and resource efficiency assessment illustration](L_SLS_P_01_04_skill-for-serverless-efficiency.png)
+![Architecture trade-off and resource efficiency assessment illustration](L_SLS_A_05_skill-for-serverless-efficiency.png)
 
 “Which is more resource-efficient: using Serverless or not using Serverless?”
 
@@ -77,3 +77,5 @@ The Skill's responsibility is to create reviewable comparison evidence. It is no
 A mature result might be: document processing runs on demand, the workflow retains durable state, the core API remains containerized, the database keeps its current model, and benchmark data determines the next step.
 
 That answer does not simply say “use Serverless,” but it is closer to a real engineering decision.
+
+#Serverless #AIEngineering #SoftwareArchitecture #ArchitectureDecision #neeFactory
