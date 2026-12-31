@@ -254,13 +254,13 @@
 
 ### Posts
 
-- [Scope, Boundary, Evidence](Posts/20261029_P_scope-boundary-evidence.md)
-- [範圍內推論與範圍外探索](Posts/20261101_P_inference-exploration.md)
-- [First Relay — 從意識到模型的思想實驗](Posts/20261103_P_awareness-model.md)
-- [是否會有人想用 AI，產生一套全新的程式語言？](Posts/20261104_P_narrative-programming-language.md)
-- [多模型代理](Posts/20261105_P_multi-model-agent.md)
-- [邊界測試](Posts/20261108_P_edge-case.md)
-- [語意收斂與擴散分析](Posts/20261110_語意收斂與擴散.md)
-- [AI 時代的軟體品質測試](Posts/20261111_軟體品質測試.md)
-- [軟體開發的 LowCode, NoCode](Posts/20261116_軟體開發的_LowCode_NoCode.md)
-- [AI 導入後，誰還在看？](Posts/20261126_AI導入後誰還在看.md)
+- [Scope, Boundary, Evidence](Manuscripts/20261029_P_scope-boundary-evidence.md)
+- [範圍內推論與範圍外探索](Manuscripts/20261101_P_inference-exploration.md)
+- [First Relay — 從意識到模型的思想實驗](Manuscripts/20261103_P_awareness-model.md)
+- [是否會有人想用 AI，產生一套全新的程式語言？](Manuscripts/20261104_P_narrative-programming-language.md)
+- [多模型代理](Manuscripts/20261105_P_multi-model-agent.md)
+- [邊界測試](Manuscripts/20261108_P_edge-case.md)
+- [語意收斂與擴散分析](Manuscripts/20261110_語意收斂與擴散.md)
+- [AI 時代的軟體品質測試](Manuscripts/20261111_軟體品質測試.md)
+- [軟體開發的 LowCode, NoCode](Manuscripts/20261116_軟體開發的_LowCode_NoCode.md)
+- [AI 導入後，誰還在看？](Manuscripts/20261126_AI導入後誰還在看.md)
