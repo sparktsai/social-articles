@@ -13,6 +13,10 @@ Read [articles-guide.md](articles-guide.md) completely before drafting or review
 
 If current Article, Newsletter, Premium, Boost, advertising, or analytics behavior affects the task, verify it against official LinkedIn sources. Separate organic, subscriber, and paid distribution. Never promise reach, recommendations, subscribers, leads, or business outcomes.
 
+## No-table output rule
+
+Do not use Markdown tables or table-shaped alignment in publish-ready LinkedIn Article, Newsletter, or Post content. Convert comparisons, mappings, and schedules into headings, bullets, numbered steps, or short paragraphs. Tables in internal platform-guide reference material are allowed; this rule applies to the content being published, including AI-generated drafts.
+
 ## Establish authorship
 
 LinkedIn welcomes AI-assisted content but discourages generic, repetitive, recycled, low-substance AI slop. Use AI to organize, research, challenge, and edit the author's thinking—not to simulate expertise.

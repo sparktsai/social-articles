@@ -13,6 +13,10 @@ Read [post-guides.md](post-guides.md) completely before drafting or reviewing. T
 
 If current Post limits, Premium, Boost, advertising, media, or analytics behavior affects the task, verify it against official LinkedIn sources. Separate organic and paid distribution. Never promise impressions, recommendations, followers, leads, or business outcomes.
 
+## No-table output rule
+
+Do not use Markdown tables or table-shaped alignment in publish-ready LinkedIn Post or thread content. Convert comparisons, mappings, and schedules into headings, bullets, numbered steps, or short paragraphs. Tables in internal platform-guide reference material are allowed; this rule applies to the content being published, including AI-generated drafts.
+
 ## Establish authorship
 
 LinkedIn discourages generic, repetitive, recycled, low-substance AI slop. Require a real contribution from the user or source material:

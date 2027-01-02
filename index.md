@@ -65,16 +65,16 @@
 
 #### LinkedIn
 
-| # | Article | Post |
-| --- | --- | --- |
-| 01 | [Your AI Policy Is Approved. What Should an Engineer Build Next?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_01_engineering-before-governance.md) | [Policy-to-engineering gap](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_01_01_engineering-before-governance.md) |
-| 02 | [The AI Explained Its Decision. What Can You Actually Verify?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_02_decision-behavior-evidence.md) | [Explanation versus evidence](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_02_01_decision-behavior-evidence.md) |
-| 03 | [One Ticket, Five AI Decisions: Which One Did You Approve?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_03_trace-role-version-timestamp.md) | [Tracing one decision](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_03_01_trace-role-version-timestamp.md) |
-| 04 | [Same Prompt. Different Context. Which AI Change Can You Defend?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_04_prompt-context-governance.md) | [The missing development basis](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_04_01_prompt-context-governance.md) |
-| 05 | [Your AI Followed the Rule. Can You Show How?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_05_rule-governance.md) | [Compliance versus application evidence](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_05_01_rule-governance.md) |
-| 06 | [Your AI Change Is "High Risk." What Exactly Should You Control?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_06_decision-risk-control.md) | [From risk label to control](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_06_01_decision-risk-control.md) |
-| 07 | [A Human Approved the AI Change. Did They Have Enough to Judge It?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_07_handoff-governance.md) | [Oversight versus review readiness](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_07_01_handoff-governance.md) |
-| 08 | [Your AI Policy Requires Oversight. How Will You Know It Improved?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_08_governance-pdca-review.md) | [Verifying governance improvement](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_08_01_governance-pdca-review.md) |
+| #   | Article                                                                                                                                                 | Post                                                                                                                 |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 01  | [Your AI Policy Is Approved. What Should an Engineer Build Next?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_01_engineering-before-governance.md) | [Policy-to-engineering gap](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_01_01_engineering-before-governance.md) |
+| 02  | [The AI Explained Its Decision. What Can You Actually Verify?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_02_decision-behavior-evidence.md)       | [Explanation versus evidence](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_02_01_decision-behavior-evidence.md)  |
+| 03  | [One Ticket, Five AI Decisions: Which One Did You Approve?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_03_trace-role-version-timestamp.md)        | [Tracing one decision](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_03_01_trace-role-version-timestamp.md)       |
+| 04  | [Same Prompt. Different Context. Which AI Change Can You Defend?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_04_prompt-context-governance.md)     | [The missing development basis](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_04_01_prompt-context-governance.md) |
+| 05  | [Your AI Followed the Rule. Can You Show How?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_05_rule-governance.md)                                  | [Compliance versus application evidence](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_05_01_rule-governance.md)  |
+| 06  | [Your AI Change Is "High Risk." What Exactly Should You Control?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_06_decision-risk-control.md)         | [From risk label to control](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_06_01_decision-risk-control.md)        |
+| 07  | [A Human Approved the AI Change. Did They Have Enough to Judge It?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_07_handoff-governance.md)          | [Oversight versus review readiness](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_07_01_handoff-governance.md)    |
+| 08  | [Your AI Policy Requires Oversight. How Will You Know It Improved?](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_A_08_governance-pdca-review.md)      | [Verifying governance improvement](EBG_EngineeringBeforeGovernance/Linkedin/L_EBG_P_08_01_governance-pdca-review.md) |
 
 #### Medium
 
@@ -101,6 +101,69 @@
 - [A Run ID Tells You Where the AI Worked—not Which Decision You Approved](EBG_EngineeringBeforeGovernance/X/X_EBG_A_10_run-id-vs-decision-id.md)
 - [“The AI Followed the Rule” Hides Six Different States](EBG_EngineeringBeforeGovernance/X/X_EBG_A_11_six-rule-states.md)
 - [A Human Approval Is Not Automatically Meaningful Oversight](EBG_EngineeringBeforeGovernance/X/X_EBG_A_12_approval-is-not-oversight.md)
+## Serverless
+
+### Linkedin
+
+| #   | Article                                                                                                                       | Post                                                                                                                                       |
+| --- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 01  | [Serverless 不是沒有 Server：從按需運算到 AI 時代的架構選擇](SLS_Serverless/Linkedin/L_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless 的歷史，不是從 Lambda 開始](SLS_Serverless/Linkedin/L_SLS_P_01_01_serverless-problem-and-fit.md)                               |
+|     |                                                                                                                               | [如果沒有指定 Serverless，AI 會主動使用它嗎？](SLS_Serverless/Linkedin/L_SLS_P_01_02_will-ai-choose-serverless.md)                         |
+|     |                                                                                                                               | [AI 能像 Serverless 一樣，創造一個新的架構嗎？](SLS_Serverless/Linkedin/L_SLS_P_01_03_can-ai-create-an-architecture.md)                    |
+|     |                                                                                                                               | [如果要評估 neeFactory 要不要 Serverless，AI Skill 應該怎麼做？](SLS_Serverless/Linkedin/L_SLS_P_01_04_skill-for-serverless-efficiency.md) |
+
+### X
+
+| #   | Article                                                                                                                                                | Post                                                                                                                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | [Serverless 不是沒有 Server：它是一次資源生命週期的重新設計](SLS_Serverless/X/X_SLS_A_01_serverless-for-the-ai-era.md)                                 | [Serverless 的歷史，不是從 Lambda 開始](SLS_Serverless/X/X_SLS_P_01_01_serverless-problem-and-fit.md)                                                      |
+|     |                                                                                                                                                        | [沒有指定 Serverless，AI 會自己選嗎？](SLS_Serverless/X/X_SLS_P_01_02_will-ai-choose-serverless.md)                                                        |
+|     |                                                                                                                                                        | [AI 能不能像 Serverless 一樣，創造新架構？](SLS_Serverless/X/X_SLS_P_01_03_can-ai-create-an-architecture.md)                                               |
+|     |                                                                                                                                                        | [用 Skill 評估 neeFactory 要不要 Serverless](SLS_Serverless/X/X_SLS_P_01_04_skill-for-serverless-efficiency.md)                                            |
+| #   | Article                                                                                                                                                | Post                                                                                                                                                       |
+| --- | ---                                                                                                                                                    | ---                                                                                                                                                        |
+| 01  | [Serverless Is Not the Absence of Servers: Concept, Architecture, and When to Use It](SLS_Serverless/Linkedin/L_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless Did Not Begin with Lambda](SLS_Serverless/Linkedin/L_SLS_P_01_01_serverless-problem-and-fit.md)                                                |
+|     |                                                                                                                                                        | [Can AI Choose Serverless for Users Who Do Not Understand Technology?](SLS_Serverless/Linkedin/L_SLS_P_01_02_will-ai-choose-serverless.md)                 |
+|     |                                                                                                                                                        | [Can AI Create an Architecture? From Serverless to a Low-Code and No-Code World](SLS_Serverless/Linkedin/L_SLS_P_01_03_can-ai-create-an-architecture.md)   |
+|     |                                                                                                                                                        | [If We Want to Evaluate neeFactory for Serverless, What Should the AI Skill Do?](SLS_Serverless/Linkedin/L_SLS_P_01_04_skill-for-serverless-efficiency.md) |
+
+### X
+
+| #   | Article                                                                                                                                               | Post                                                                                                                                    |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | [Serverless Is Not the Absence of Servers: A Brief Introduction to a Cloud Computing Model](SLS_Serverless/X/X_SLS_A_01_serverless-for-the-ai-era.md) | [Serverless Did Not Begin with Lambda](SLS_Serverless/X/X_SLS_P_01_01_serverless-problem-and-fit.md)                                    |
+|     |                                                                                                                                                       | [Can AI Choose Serverless for a User Who Does Not Understand Technology?](SLS_Serverless/X/X_SLS_P_01_02_will-ai-choose-serverless.md)  |
+|     |                                                                                                                                                       | [Can AI Create an Architecture?](SLS_Serverless/X/X_SLS_P_01_03_can-ai-create-an-architecture.md)                                       |
+|     |                                                                                                                                                       | [Using a Skill to Evaluate Whether neeFactory Should Use Serverless](SLS_Serverless/X/X_SLS_P_01_04_skill-for-serverless-efficiency.md) |
+#### Articles
+
+- [Serverless Is Not the Absence of Servers: Concept, Architecture, and When to Use It](SLS_Serverless/Linkedin/L_SLS_A_01_serverless-for-the-ai-era.md)
+- [Serverless Did Not Begin with Lambda](SLS_Serverless/Linkedin/L_SLS_A_02_serverless-problem-and-fit.md)
+- [Can AI Choose Serverless for Users Who Do Not Understand Technology?](SLS_Serverless/Linkedin/L_SLS_A_03_will-ai-choose-serverless.md)
+- [Can AI Create an Architecture? From Serverless to a Low-Code and No-Code World](SLS_Serverless/Linkedin/L_SLS_A_04_can-ai-create-an-architecture.md)
+- [If We Want to Evaluate neeFactory for Serverless, What Should the AI Skill Do?](SLS_Serverless/Linkedin/L_SLS_A_05_skill-for-serverless-efficiency.md)
+
+### Medium
+
+- [What Is Serverless? A Concept and Architecture Primer](SLS_Serverless/Medium/M_SLS_A_01_serverless-is-not-about-removing-servers.md)
+- [Serverless History and Evolution: The Problems Behind the Model](SLS_Serverless/Medium/M_SLS_A_02_serverless-did-not-begin-with-lambda.md)
+- [When AI Generates Code, Will It Choose Serverless Automatically?](SLS_Serverless/Medium/M_SLS_A_03_can-ai-choose-serverless.md)
+- [In a Low-Code, No-Code World, Can AI Create the Architecture for Us?](SLS_Serverless/Medium/M_SLS_A_04_can-ai-create-an-architecture.md)
+
+### X
+
+#### Article
+
+- [Serverless Is Not the Absence of Servers: A Brief Introduction to a Cloud Computing Model](SLS_Serverless/X/X_SLS_A_01_serverless-for-the-ai-era.md)
+
+#### Posts
+
+- [Serverless Did Not Begin with Lambda](SLS_Serverless/X/X_SLS_P_01_01_serverless-problem-and-fit.md)
+- [Can AI Choose Serverless for a User Who Does Not Understand Technology?](SLS_Serverless/X/X_SLS_P_01_02_will-ai-choose-serverless.md)
+- [Can AI Create an Architecture?](SLS_Serverless/X/X_SLS_P_01_03_can-ai-create-an-architecture.md)
+- [Using a Skill to Evaluate Whether neeFactory Should Use Serverless](SLS_Serverless/X/X_SLS_P_01_04_skill-for-serverless-efficiency.md)
+
+---
 
 ### Chat Record Reuse
 
